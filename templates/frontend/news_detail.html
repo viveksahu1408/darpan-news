@@ -33,7 +33,6 @@
 </script>
 {% endblock %}
 
-
 {% block content %}
 <div class="container my-4">
   <div class="row g-4">
@@ -66,12 +65,7 @@
 
         <div class="fs-5 lh-lg text-dark" style="white-space: pre-line;">{{ article.content }}</div>
 
-                {% if site_settings.adsense_in_article_code %}
-        <div class="my-4 text-center">
-          {{ site_settings.adsense_in_article_code|safe }}
-        </div>
-        {% endif %}
-
+        {% if in_article_ads %}
         <div class="my-4 p-2 border rounded bg-light text-center">
           <small class="text-muted d-block mb-1">विज्ञापन</small>
           {% for ad in in_article_ads %}
@@ -79,6 +73,12 @@
               <img src="{{ ad.banner_image.url }}" class="img-fluid rounded" alt="{{ ad.title }}">
             </a>
           {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if site_settings.adsense_in_article_code %}
+        <div class="my-4 text-center">
+          {{ site_settings.adsense_in_article_code|safe }}
         </div>
         {% endif %}
       </div>
