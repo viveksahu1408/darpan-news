@@ -1,0 +1,121 @@
+{% extends 'frontend/base.html' %}
+{% block title %}{{ article.title }} | मध्य भारत का आईना{% endblock %}
+{% block meta_desc %}{{ article.summary|default:article.content|truncatechars:155 }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ article.title }}{% endblock %}
+{% block og_desc %}{{ article.summary|default:article.content|truncatechars:155 }}{% endblock %}
+{% block og_image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ article.image.url }}">{% endblock %}
+
+{% block extra_css %}
+<!-- Google News & AI Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ request.build_absolute_uri }}"
+  },
+  "headline": "{{ article.title|escapejs }}",
+  "image": ["{{ request.scheme }}://{{ request.get_host }}{{ article.image.url }}"],
+  "datePublished": "{{ article.created_at|date:'c' }}",
+  "dateModified": "{{ article.created_at|date:'c' }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ article.reporter_name|escapejs }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "मध्य भारत का आईना (Darpan 24 News)"
+  },
+  "description": "{{ article.summary|default:article.content|truncatechars:160|escapejs }}"
+}
+</script>
+{% endblock %}
+
+
+{% block content %}
+<div class="container my-4">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="bg-white p-4 rounded shadow-sm">
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+          <span class="badge bg-danger">{{ article.category.name }}</span>
+          <span class="text-muted small"><i class="fa-solid fa-location-dot"></i> {{ article.location }}</span>
+          <span class="text-muted small">• रिपोर्ट: <strong>{{ article.reporter_name }}</strong></span>
+          <span class="text-muted small">• <i class="fa-regular fa-eye"></i> {{ article.views_count }} बार पढ़ा गया</span>
+        </div>
+
+        <h2 class="fw-bold text-dark mb-3">{{ article.title }}</h2>
+        <p class="text-muted small mb-3"><i class="fa-regular fa-clock"></i> प्रकाशित: {{ article.created_at|date:"d F Y, h:i A" }}</p>
+
+        <div class="d-flex gap-2 mb-3">
+          <a target="_blank" href="https://api.whatsapp.com/send?text={{ article.title|urlencode }}%0A{{ request.build_absolute_uri|urlencode }}" class="btn btn-sm whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp पर भेजें
+          </a>
+          <button onclick="shareNews('{{ article.title|escapejs }}', window.location.href)" class="btn btn-sm btn-primary">
+            <i class="fa-solid fa-share-nodes"></i> सभी ऐप्स पर शेयर करें
+          </button>
+        </div>
+
+        <img src="{{ article.image.url }}" class="img-fluid rounded mb-4 w-100" style="max-height: 450px; object-fit: cover;" alt="{{ article.title }}">
+
+        {% if article.summary %}
+        <p class="lead fw-semibold text-secondary border-start border-4 border-danger ps-3">{{ article.summary }}</p>
+        {% endif %}
+
+        <div class="fs-5 lh-lg text-dark" style="white-space: pre-line;">{{ article.content }}</div>
+
+                {% if site_settings.adsense_in_article_code %}
+        <div class="my-4 text-center">
+          {{ site_settings.adsense_in_article_code|safe }}
+        </div>
+        {% endif %}
+
+        <div class="my-4 p-2 border rounded bg-light text-center">
+          <small class="text-muted d-block mb-1">विज्ञापन</small>
+          {% for ad in in_article_ads %}
+            <a href="{{ ad.redirect_url|default:'#' }}" {% if ad.redirect_url %}target="_blank"{% endif %}>
+              <img src="{{ ad.banner_image.url }}" class="img-fluid rounded" alt="{{ ad.title }}">
+            </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      {% if related_news %}
+      <h5 class="fw-bold mt-4 mb-3 border-start border-4 border-danger ps-2">संबंधित खबरें</h5>
+      <div class="row g-3">
+        {% for rel in related_news %}
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm">
+            <img src="{{ rel.image.url }}" class="card-img-top" style="height:150px; object-fit:cover;">
+            <div class="card-body">
+              <a href="{% url 'news_detail' rel.slug %}" class="text-dark fw-bold text-decoration-none">{{ rel.title }}</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white fw-bold small">विज्ञापन (Sponsored)</div>
+        <div class="card-body p-2">
+          {% for ad in sidebar_ads %}
+            <div class="mb-2">
+              <a href="{{ ad.redirect_url|default:'#' }}" {% if ad.redirect_url %}target="_blank"{% endif %}>
+                <img src="{{ ad.banner_image.url }}" class="img-fluid rounded w-100" alt="{{ ad.title }}">
+              </a>
+            </div>
+          {% empty %}
+            <div class="p-4 text-center text-muted small">विज्ञापन स्थान उपलब्ध</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'frontend/base.html' %}
+{% block title %}संपर्क करें (Contact Us) | मध्य भारत का आईना{% endblock %}
+
+{% block content %}
+<div class="container my-4" style="max-width: 900px;">
+  <div class="bg-white p-4 p-md-5 rounded shadow-sm">
+    <h3 class="fw-bold text-danger border-start border-4 border-danger ps-3 mb-3">संपर्क करें (Contact Us)</h3>
+    <p class="text-muted">किसी भी खबर, विज्ञापन (Advertisement), रिपोर्टर/सदस्य पंजीयन या सुझाव के लिए आप हमसे सीधे संपर्क कर सकते हैं:</p>
+
+    <div class="row g-4 mt-2">
+      <div class="col-md-6">
+        <div class="p-3 border rounded h-100 bg-light">
+          <h6 class="fw-bold text-danger"><i class="fa-solid fa-building"></i> प्रधान संपादकीय कार्यालय</h6>
+          <p class="mb-1"><strong>मध्य भारत का आईना (Darpan 24 News)</strong></p>
+          <p class="small text-muted mb-0">कटनी, मध्य प्रदेश, भारत<br>RNI/PRGI No.: MPHIN/25/3647</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-3 border rounded h-100 bg-light">
+          <h6 class="fw-bold text-success"><i class="fa-brands fa-whatsapp"></i> न्यूज़ व विज्ञापन हेल्पलाइन (24x7)</h6>
+          <p class="mb-1"><strong>मोबाइल / WhatsApp:</strong> +91 79993 95072</p>
+          <a href="https://wa.me/917999395072" target="_blank" class="btn btn-success btn-sm mt-2">
+            <i class="fa-brands fa-whatsapp"></i> सीधे WhatsApp पर मैसेज करें
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

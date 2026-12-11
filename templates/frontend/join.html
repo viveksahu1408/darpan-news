@@ -1,0 +1,84 @@
+{% extends 'frontend/base.html' %}
+{% block title %}सदस्य या रिपोर्टर बनें | मध्य भारत का आईना{% endblock %}
+
+{% block content %}
+<div class="container my-4" style="max-width: 720px;">
+  {% for msg in messages %}
+    <div class="alert alert-{{ msg.tags }} alert-dismissible fade show">{{ msg }}</div>
+  {% endfor %}
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-danger text-white fw-bold text-center py-3">
+      <h5 class="mb-0">हमारी टीम से जुड़ें (Member / Reporter Registration)</h5>
+    </div>
+    <div class="card-body p-4">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label fw-bold">आप किस रूप में जुड़ना चाहते हैं? *</label>
+          <select name="role" id="roleSelect" class="form-select" onchange="toggleProof()">
+            <option value="member">सदस्य (Member) — तुरंत डिजिटल ID कार्ड प्राप्त करें</option>
+            <option value="reporter">रिपोर्टर / पत्रकार (Reporter) — एडमिन वेरिफिकेशन के बाद प्रेस कार्ड</option>
+          </select>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-bold">पूरा नाम *</label>
+            <input type="text" name="full_name" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">पिता का नाम</label>
+            <input type="text" name="father_name" class="form-control">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">मोबाइल नंबर (WhatsApp) *</label>
+            <input type="tel" name="mobile" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">ब्लड ग्रुप (Blood Group)</label>
+            <select name="blood_group" class="form-select">
+              <option value="">चुनें</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-bold">गाँव / मोहल्ला *</label>
+            <input type="text" name="village" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-bold">तहसील / ब्लॉक *</label>
+            <input type="text" name="tehsil" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-bold">जिला *</label>
+            <input type="text" name="district" value="कटनी" class="form-control" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-bold">पूरा पता *</label>
+            <textarea name="full_address" rows="2" class="form-control" required></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">पासपोर्ट साइज फोटो अपलोड करें *</label>
+            <input type="file" name="photo" accept="image/*" class="form-control" required>
+          </div>
+          <div class="col-md-6" id="proofDiv" style="display:none;">
+            <label class="form-label fw-bold">आधार कार्ड / पहचान पत्र (रिपोर्टर के लिए) *</label>
+            <input type="file" name="id_proof" accept="image/*" class="form-control">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-danger w-100 fw-bold py-2 mt-4">आवेदन जमा करें (Submit)</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleProof() {
+    const role = document.getElementById('roleSelect').value;
+    document.getElementById('proofDiv').style.display = (role === 'reporter') ? 'block' : 'none';
+  }
+</script>
+{% endblock %}
