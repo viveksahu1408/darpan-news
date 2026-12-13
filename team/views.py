@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from .models import TeamMember
+from django.db.models import Q
 
 
 def join_team(request):
@@ -87,3 +88,41 @@ def view_id_card(request, card_number):
 def verify_card(request, token):
     member = get_object_or_404(TeamMember, verify_token=token)
     return render(request, 'frontend/verify_card.html', {'member': member})
+
+
+
+def team_directory(request):
+    role_filter = request.GET.get('role', 'all').strip()       # 'all', 'reporter', 'member'
+    location_query = request.GET.get('gaon', '').strip()
+    name_query = request.GET.get('q', '').strip()
+
+    all_approved = TeamMember.objects.filter(status='approved').order_by('-joined_at')
+    total_reporters = all_approved.filter(role='reporter').count()
+    total_members = all_approved.filter(role='member').count()
+
+    team_qs = all_approved
+    if role_filter in ('reporter', 'member'):
+        team_qs = team_qs.filter(role=role_filter)
+
+    if location_query:
+        team_qs = team_qs.filter(
+            Q(village__icontains=location_query) |
+            Q(tehsil__icontains=location_query) |
+            Q(district__icontains=location_query)
+        )
+
+    if name_query:
+        team_qs = team_qs.filter(
+            Q(full_name__icontains=name_query) |
+            Q(card_number__icontains=name_query) |
+            Q(mobile__icontains=name_query)
+        )
+
+    return render(request, 'frontend/team_directory.html', {
+        'team_members': team_qs,
+        'role_filter': role_filter,
+        'location_query': location_query,
+        'name_query': name_query,
+        'total_reporters': total_reporters,
+        'total_members': total_members,
+    })

@@ -210,14 +210,13 @@
             {% endfor %}
           </div>
         </div>
-
-        <!-- 2. हमारे सदस्य (Members List) -->
+        <!-- 2. हमारे सदस्य (Members List - Top 5 + Full Directory Button) -->
         <div class="card shadow-sm mb-4">
           <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
             <span><i class="fa-solid fa-users"></i> हमारे सदस्य (Members)</span>
             <span class="badge bg-light text-dark">{{ total_members_count }}</span>
           </div>
-          <div class="card-body" style="max-height: 320px; overflow-y: auto;">
+          <div class="card-body">
             {% for m in members_list %}
             <div class="d-flex align-items-center gap-2 border-bottom py-2">
               <img src="{{ m.photo.url }}" class="rounded-circle border border-primary" width="44" height="44" style="object-fit:cover;">
@@ -230,9 +229,18 @@
             {% empty %}
             <p class="small text-muted mb-0">इस क्षेत्र में अभी कोई सदस्य उपलब्ध नहीं है।</p>
             {% endfor %}
-            <a href="/team/join/" class="btn btn-outline-primary btn-sm w-100 mt-3 fw-bold">सदस्य (₹100) / पत्रकार बनें →</a>
+
+            <div class="d-grid gap-2 mt-3">
+              <a href="{% url 'team_directory' %}?role=member" class="btn btn-dark btn-sm fw-bold">
+                <i class="fa-solid fa-list"></i> सभी सदस्यों की पूरी सूची देखें ({{ total_members_count }}) →
+              </a>
+              <a href="/team/join/" class="btn btn-outline-primary btn-sm fw-bold">
+                सदस्य (₹100) / पत्रकार बनें →
+              </a>
+            </div>
           </div>
         </div>
+
 
         <!-- Visitor Counter Widget -->
         <div class="card shadow-sm">

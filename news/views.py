@@ -51,11 +51,12 @@ def home(request):
             Q(tehsil__icontains=village_query) |
             Q(district__icontains=village_query)
         )
-        reporters_list = reporters_qs.filter(location_filter)
-        members_list = members_qs.filter(location_filter)
+        reporters_list = reporters_qs.filter(location_filter)[:5]
+        members_list = members_qs.filter(location_filter)[:5]
     else:
-        reporters_list = reporters_qs[:8]
-        members_list = members_qs[:10]
+        reporters_list = reporters_qs[:5]
+        members_list = members_qs[:5]
+
 
     # Visitor Stats
     today = timezone.localdate()

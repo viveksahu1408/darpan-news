@@ -4,7 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils import timezone
 from datetime import timedelta
-from news.models import Category, NewsArticle, VideoNews, EPaper, Advertisement, SiteVisit
+from news.models import Category, NewsArticle, VideoNews, EPaper, Advertisement, SiteVisit, SiteSettings
 from team.models import TeamMember
 
 
@@ -35,23 +35,23 @@ def dashboard(request):
     if not request.user.is_staff:
         return redirect('admin_login')
 
-    # Visitor Stats (Today, Weekly, Monthly, Overall)
     today = timezone.localdate()
+    pending_reporters = TeamMember.objects.filter(role='reporter', status='pending').order_by('-joined_at')
+    pending_members = TeamMember.objects.filter(role='member', status='pending').order_by('-joined_at')
+
     stats = {
         'today': SiteVisit.objects.filter(visit_date=today).count(),
         'weekly': SiteVisit.objects.filter(visit_date__gte=today - timedelta(days=7)).count(),
         'monthly': SiteVisit.objects.filter(visit_date__gte=today - timedelta(days=30)).count(),
         'overall': SiteVisit.objects.count(),
         'total_news': NewsArticle.objects.count(),
-        'pending_reporters': TeamMember.objects.filter(role='reporter', status='pending').count(),
+        'pending_reporters': pending_reporters.count() + pending_members.count(),
         'total_team': TeamMember.objects.filter(status='approved').count(),
     }
 
     categories = Category.objects.all().order_by('order', 'id')
     recent_news = NewsArticle.objects.all().order_by('-created_at')[:15]
-    pending_reporters = TeamMember.objects.filter(role='reporter', status='pending').order_by('-joined_at')    
-    pending_members = TeamMember.objects.filter(role='member', status='pending').order_by('-joined_at')
-    approved_team = TeamMember.objects.filter(status='approved').order_by('-joined_at')[:20]
+    approved_team = TeamMember.objects.filter(status='approved').order_by('-joined_at')[:30]
     ads = Advertisement.objects.all().order_by('-created_at')
     videos = VideoNews.objects.all().order_by('-created_at')[:10]
     epapers = EPaper.objects.all().order_by('-publish_date')[:5]
@@ -61,10 +61,12 @@ def dashboard(request):
         'categories': categories,
         'recent_news': recent_news,
         'pending_reporters': pending_reporters,
+        'pending_members': pending_members,
         'approved_team': approved_team,
         'ads': ads,
         'videos': videos,
         'epapers': epapers,
+        'site_settings': SiteSettings.objects.first(),
     })
 
 
@@ -134,7 +136,7 @@ def handle_reporter(request, member_id, action):
     member = get_object_or_404(TeamMember, id=member_id)
     if action == 'approve':
         member.status = 'approved'
-        member.save()  # Save karte hi auto Press ID Card Number (MBA-RPT-...) ban jayega
+        member.save()  # Save karte hi auto ID Card Number (MBKAAINA-RPT-... / MBKAAINA-MEM-...) ban jayega
         messages.success(request, f'{member.full_name} को Approve कर दिया गया! ID: {member.card_number}')
     elif action == 'reject':
         member.status = 'rejected'
@@ -191,6 +193,7 @@ def add_epaper(request):
             EPaper.objects.create(title=title, publish_date=publish_date, pdf_file=pdf_file)
             messages.success(request, 'साप्ताहिक ई-पेपर अपलोड हो गया है!')
     return redirect('custom_dashboard')
+
 
 @login_required(login_url='/admin-panel/login/')
 def save_seo_adsense(request):

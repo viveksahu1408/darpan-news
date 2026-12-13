@@ -1,0 +1,89 @@
+{% extends 'frontend/base.html' %}
+{% block title %}हमारी टीम — पत्रकार व सदस्य सूची | मध्य भारत का आईना (MBKAAINA){% endblock %}
+
+{% block content %}
+<div class="container my-4">
+  <!-- Header & Counts -->
+  <div class="bg-white p-4 rounded shadow-sm mb-4 border-start border-5 border-danger">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <h3 class="fw-bold text-danger mb-1"><i class="fa-solid fa-users-viewfinder"></i> मध्य भारत का आईना — टीम डायरेक्टरी</h3>
+        <p class="text-muted small mb-0">हमारे अधिकृत पत्रकार एवं सक्रिय सदस्यों की सत्यापित सूची</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="?role=all" class="btn btn-sm {% if role_filter == 'all' %}btn-dark{% else %}btn-outline-dark{% endif %} fw-bold">
+          सभी ({{ total_reporters|add:total_members }})
+        </a>
+        <a href="?role=reporter" class="btn btn-sm {% if role_filter == 'reporter' %}btn-danger{% else %}btn-outline-danger{% endif %} fw-bold">
+          पत्रकार ({{ total_reporters }})
+        </a>
+        <a href="?role=member" class="btn btn-sm {% if role_filter == 'member' %}btn-primary{% else %}btn-outline-primary{% endif %} fw-bold">
+          सदस्य ({{ total_members }})
+        </a>
+      </div>
+    </div>
+
+    <!-- Search & Filter Form -->
+    <form method="get" action="{% url 'team_directory' %}" class="row g-2 mt-3 pt-3 border-top">
+      <div class="col-md-3">
+        <select name="role" class="form-select form-select-sm fw-bold">
+          <option value="all" {% if role_filter == 'all' %}selected{% endif %}>सभी (पत्रकार + सदस्य)</option>
+          <option value="reporter" {% if role_filter == 'reporter' %}selected{% endif %}>केवल पत्रकार (Reporters)</option>
+          <option value="member" {% if role_filter == 'member' %}selected{% endif %}>केवल सदस्य (Members)</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <input type="text" name="gaon" value="{{ location_query }}" class="form-control form-control-sm" placeholder="गाँव, तहसील या जिला लिखें...">
+      </div>
+      <div class="col-md-3">
+        <input type="text" name="q" value="{{ name_query }}" class="form-control form-control-sm" placeholder="नाम, मोबाइल या कार्ड नं....">
+      </div>
+      <div class="col-md-2 d-flex gap-1">
+        <button type="submit" class="btn btn-sm btn-danger w-100 fw-bold"><i class="fa-solid fa-search"></i> खोजें</button>
+        {% if location_query or name_query or role_filter != 'all' %}
+          <a href="{% url 'team_directory' %}" class="btn btn-sm btn-outline-secondary">Reset</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  <!-- Results Grid -->
+  <div class="row g-3">
+    {% for m in team_members %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body d-flex align-items-center gap-3">
+          <img src="{{ m.photo.url }}" width="72" height="72" class="rounded-circle border border-2 {% if m.role == 'reporter' %}border-danger{% else %}border-primary{% endif %}" style="object-fit: cover;">
+          <div class="flex-grow-1">
+            <div class="d-flex justify-content-between align-items-start gap-1">
+              <h6 class="fw-bold text-dark mb-1">{{ m.full_name }}</h6>
+              {% if m.role == 'reporter' %}
+                <span class="badge bg-danger">पत्रकार</span>
+              {% else %}
+                <span class="badge bg-primary">सदस्य</span>
+              {% endif %}
+            </div>
+            <div class="small text-muted"><i class="fa-solid fa-location-dot text-danger"></i> {{ m.village }}, {{ m.tehsil }} ({{ m.district }})</div>
+            <div class="small fw-semibold text-dark mt-1"><i class="fa-solid fa-id-card text-primary"></i> {{ m.card_number }}</div>
+            {% if m.role == 'reporter' %}
+              <div class="small text-dark"><i class="fa-solid fa-phone fa-xs text-success"></i> {{ m.mobile }}</div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="card-footer bg-light border-top-0 text-end py-2">
+          <a href="{% url 'view_id_card' m.card_number %}" target="_blank" class="btn btn-sm btn-outline-dark fw-bold">
+            <i class="fa-solid fa-qrcode"></i> डिजिटल ID कार्ड देखें
+          </a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <div class="alert alert-warning text-center py-4">
+        इस फ़िल्टर में कोई पत्रकार या सदस्य नहीं मिला। <a href="{% url 'team_directory' %}">सभी देखें</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
