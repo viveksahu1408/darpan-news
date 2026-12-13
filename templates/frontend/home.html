@@ -6,8 +6,9 @@
   .breaking-label { background: #dc2626; color: #fff; font-weight: 700; padding: 8px 14px; white-space: nowrap; }
   .news-card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: 0.2s; height: 100%; }
   .news-card:hover { transform: translateY(-3px); }
-  .news-card img { width: 100%; height: 200px; object-fit: cover; }
+  .news-card img { width: 100%; height: 190px; object-fit: cover; }
   .section-heading { border-left: 5px solid #dc2626; padding-left: 10px; font-weight: 800; color: #1f2937; margin-bottom: 16px; }
+  .video-strip { background: #0f172a; border-radius: 12px; padding: 18px; color: #fff; }
 </style>
 {% endblock %}
 
@@ -20,7 +21,7 @@
         {% for b in breaking_news %}
           <a href="{% url 'news_detail' b.slug %}" class="text-decoration-none text-dark me-4">🔴 {{ b.title }}</a>
         {% empty %}
-          मध्य भारत का आईना में आपका स्वागत है — कटनी और मध्य प्रदेश की हर बड़ी खबर सबसे पहले!
+          मध्य भारत का आईना (MBKAAINA) में आपका स्वागत है — कटनी और मध्य प्रदेश की हर बड़ी खबर सबसे पहले!
         {% endfor %}
       </marquee>
     </div>
@@ -29,8 +30,9 @@
   <!-- Main Content & Sidebar -->
   <div class="container my-4">
     <div class="row g-4">
-      <!-- Left: Latest News -->
+      <!-- Left 8 Cols: Top News + Top Video Strip + Category Sections -->
       <div class="col-lg-8">
+        <!-- 1. Top 6 Latest News -->
         <h4 class="section-heading">ताज़ा समाचार (Latest News)</h4>
         <div class="row g-3">
           {% for news in latest_news %}
@@ -47,7 +49,7 @@
                 <h6 class="fw-bold mt-1">
                   <a href="{% url 'news_detail' news.slug %}" class="text-dark text-decoration-none">{{ news.title }}</a>
                 </h6>
-                <p class="small text-muted flex-grow-1">{{ news.summary|truncatewords:18 }}</p>
+                <p class="small text-muted flex-grow-1">{{ news.summary|truncatewords:16 }}</p>
                 <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                   <small class="text-muted">{{ news.created_at|date:"d M, h:i A" }}</small>
                   <div class="d-flex gap-1">
@@ -69,29 +71,68 @@
           {% endfor %}
         </div>
 
-        <!-- YouTube Videos Section -->
+        <!-- 2. YouTube Videos Highlight Section (Ab Upar Hi Dikhega, Neeche Nahi Dabega!) -->
         {% if videos %}
-        <h4 class="section-heading mt-5">वीडियो न्यूज़ (Darpan 24 YouTube)</h4>
-        <div class="row g-3">
-          {% for v in videos %}
-          <div class="col-md-6">
-            <div class="card shadow-sm">
-              <div class="ratio ratio-16x9">
-                <iframe src="{{ v.get_embed_url }}" allowfullscreen></iframe>
-              </div>
-              <div class="card-body p-2">
-                <p class="fw-bold small mb-0">{{ v.title }}</p>
+        <div class="video-strip my-4 shadow-sm">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0 text-warning"><i class="fa-brands fa-youtube text-danger"></i> वीडियो न्यूज़ (YouTube Live & Reports)</h5>
+            <a href="https://www.youtube.com/@madhyabharatkaaina?si=-UaMpLuBjqmiLPj6" target="_blank" class="btn btn-sm btn-danger fw-bold">चैनल देखें →</a>
+          </div>
+          <div class="row g-3">
+            {% for v in videos %}
+            <div class="col-md-6">
+              <div class="bg-dark border border-secondary rounded overflow-hidden h-100">
+                <div class="ratio ratio-16x9">
+                  <iframe src="{{ v.get_embed_url }}" allowfullscreen></iframe>
+                </div>
+                <div class="p-2">
+                  <p class="fw-semibold small mb-0 text-light">{{ v.title }}</p>
+                </div>
               </div>
             </div>
+            {% endfor %}
           </div>
-          {% endfor %}
         </div>
         {% endif %}
+
+        <!-- 3. Category-Wise Clean Sections -->
+        {% for sec in category_sections %}
+        <div class="mt-4 pt-2">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="section-heading mb-0">{{ sec.category.name }}</h4>
+            <a href="{% url 'category_news' sec.category.slug %}" class="btn btn-sm btn-outline-danger fw-bold">सभी खबरें →</a>
+          </div>
+          <div class="row g-3">
+            {% for news in sec.articles %}
+            <div class="col-md-6">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="row g-0 align-items-center h-100">
+                  <div class="col-4">
+                    <a href="{% url 'news_detail' news.slug %}">
+                      <img src="{{ news.image.url }}" class="img-fluid rounded-start" style="height: 105px; width: 100%; object-fit: cover;" alt="{{ news.title }}">
+                    </a>
+                  </div>
+                  <div class="col-8">
+                    <div class="card-body p-2">
+                      <small class="text-danger fw-bold d-block" style="font-size: 11px;">{{ news.location }}</small>
+                      <a href="{% url 'news_detail' news.slug %}" class="text-dark fw-bold small text-decoration-none d-block lh-sm mt-1">
+                        {{ news.title|truncatechars:65 }}
+                      </a>
+                      <small class="text-muted" style="font-size: 11px;">{{ news.created_at|date:"d M Y" }}</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
       </div>
 
-      <!-- Right Sidebar -->
+      <!-- Right 4 Cols Sidebar -->
       <div class="col-lg-4">
-        <!-- Clickable Sliding Advertisement Posters -->
+        <!-- Sliding Ads -->
         <div class="card shadow-sm mb-4">
           <div class="card-header bg-dark text-white fw-bold small">विज्ञापन (Sponsored)</div>
           <div class="card-body p-2">
@@ -109,52 +150,89 @@
             </div>
             {% else %}
             <div class="p-4 text-center bg-light border rounded text-muted small">
-              यहाँ आपके विज्ञापन पोस्टर स्लाइड होंगे (Admin Panel से जोड़ें)
+              यहाँ आपके विज्ञापन पोस्टर स्लाइड होंगे
             </div>
             {% endif %}
           </div>
         </div>
 
-        <!-- Gaon / Tehsil Search for Members & Reporters -->
-        <div class="card shadow-sm mb-4">
-          <div class="card-header bg-danger text-white fw-bold">
-            <i class="fa-solid fa-users"></i> हमारे रिपोर्टर व सदस्य खोजें
+        <!-- E-Paper Quick Box (With Link to All Old E-Papers) -->
+        <div class="card shadow-sm mb-4 border-primary">
+          <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
+            <span><i class="fa-solid fa-newspaper"></i> साप्ताहिक ई-पेपर</span>
+            <a href="{% url 'epaper_archive' %}" class="badge bg-warning text-dark text-decoration-none">पुराने पेपर देखें</a>
           </div>
-          <div class="card-body">
-            <form method="get" action="/" class="d-flex gap-2 mb-3">
-              <input type="text" name="gaon" value="{{ village_query }}" class="form-control form-control-sm" placeholder="अपना गाँव या तहसील लिखें...">
-              <button type="submit" class="btn btn-sm btn-danger">खोजें</button>
-            </form>
-            {% for m in team_list %}
-            <div class="d-flex align-items-center gap-2 border-bottom py-2">
-              <img src="{{ m.photo.url }}" class="rounded-circle" width="46" height="46" style="object-fit:cover;">
-              <div class="small">
-                <div class="fw-bold">{{ m.full_name }}
-                  <span class="badge {% if m.role == 'reporter' %}bg-danger{% else %}bg-primary{% endif %}">
-                    {% if m.role == 'reporter' %}पत्रकार{% else %}सदस्य{% endif %}
-                  </span>
-                </div>
-                <div class="text-muted">{{ m.village }}, {{ m.tehsil }} ({{ m.district }})</div>
-                <div class="text-dark fw-semibold"><i class="fa-solid fa-phone fa-xs"></i> {{ m.mobile }}</div>
+          <div class="card-body text-center">
+            {% if latest_epaper %}
+              <p class="fw-bold mb-1">{{ latest_epaper.title }}</p>
+              <small class="text-muted d-block mb-3">दिनांक: {{ latest_epaper.publish_date|date:"d F Y" }}</small>
+              <div class="d-grid gap-2">
+                <a href="{{ latest_epaper.pdf_file.url }}" target="_blank" class="btn btn-danger btn-sm fw-bold">ताज़ा ई-पेपर पढ़ें (PDF)</a>
+                <a href="{% url 'epaper_archive' %}" class="btn btn-outline-primary btn-sm">सभी पुराने ई-पेपर व तारीख फ़िल्टर →</a>
               </div>
-            </div>
-            {% empty %}
-            <p class="small text-muted mb-0">इस गाँव/तहसील में अभी कोई सदस्य या रिपोर्टर नहीं मिला।</p>
-            {% endfor %}
-            <a href="/team/join/" class="btn btn-outline-danger btn-sm w-100 mt-3">आप भी सदस्य / रिपोर्टर बनें →</a>
+            {% else %}
+              <p class="small text-muted mb-2">अभी कोई ई-पेपर अपलोड नहीं है।</p>
+              <a href="{% url 'epaper_archive' %}" class="btn btn-outline-primary btn-sm">ई-पेपर पेज पर जाएं</a>
+            {% endif %}
           </div>
         </div>
 
-        <!-- E-Paper Box -->
-        {% if latest_epaper %}
-        <div class="card shadow-sm mb-4">
-          <div class="card-header bg-primary text-white fw-bold"><i class="fa-solid fa-newspaper"></i> साप्ताहिक ई-पेपर</div>
-          <div class="card-body text-center">
-            <p class="fw-bold mb-2">{{ latest_epaper.title }}</p>
-            <a href="{{ latest_epaper.pdf_file.url }}" target="_blank" class="btn btn-primary btn-sm w-100">ई-पेपर PDF पढ़ें</a>
+        <!-- Gaon / Tehsil Search -->
+        <div class="card shadow-sm mb-3 border-danger">
+          <div class="card-body p-3">
+            <label class="form-label fw-bold small text-danger mb-1"><i class="fa-solid fa-magnifying-glass-location"></i> अपने क्षेत्र के पत्रकार व सदस्य खोजें</label>
+            <form method="get" action="/" class="d-flex gap-2">
+              <input type="text" name="gaon" value="{{ village_query }}" class="form-control form-control-sm" placeholder="गाँव या तहसील का नाम लिखें...">
+              <button type="submit" class="btn btn-sm btn-danger">खोजें</button>
+              {% if village_query %}<a href="/" class="btn btn-sm btn-outline-secondary">All</a>{% endif %}
+            </form>
           </div>
         </div>
-        {% endif %}
+
+        <!-- 1. हमारे पत्रकार (Reporters List) -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-danger text-white fw-bold d-flex justify-content-between align-items-center">
+            <span><i class="fa-solid fa-microphone-lines"></i> हमारे पत्रकार (Reporters)</span>
+            <span class="badge bg-warning text-dark">{{ total_reporters_count }}</span>
+          </div>
+          <div class="card-body" style="max-height: 300px; overflow-y: auto;">
+            {% for r in reporters_list %}
+            <div class="d-flex align-items-center gap-2 border-bottom py-2">
+              <img src="{{ r.photo.url }}" class="rounded-circle border border-danger" width="46" height="46" style="object-fit:cover;">
+              <div class="small">
+                <div class="fw-bold text-dark">{{ r.full_name }} <span class="badge bg-danger">पत्रकार</span></div>
+                <div class="text-muted">{{ r.village }}, {{ r.tehsil }} ({{ r.district }})</div>
+                <div class="text-dark fw-semibold"><i class="fa-solid fa-phone fa-xs text-danger"></i> {{ r.mobile }}</div>
+              </div>
+            </div>
+            {% empty %}
+            <p class="small text-muted mb-0">इस क्षेत्र में अभी कोई पत्रकार उपलब्ध नहीं है।</p>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- 2. हमारे सदस्य (Members List) -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
+            <span><i class="fa-solid fa-users"></i> हमारे सदस्य (Members)</span>
+            <span class="badge bg-light text-dark">{{ total_members_count }}</span>
+          </div>
+          <div class="card-body" style="max-height: 320px; overflow-y: auto;">
+            {% for m in members_list %}
+            <div class="d-flex align-items-center gap-2 border-bottom py-2">
+              <img src="{{ m.photo.url }}" class="rounded-circle border border-primary" width="44" height="44" style="object-fit:cover;">
+              <div class="small">
+                <div class="fw-bold text-dark">{{ m.full_name }} <span class="badge bg-primary">सदस्य</span></div>
+                <div class="text-muted">{{ m.village }}, {{ m.tehsil }} ({{ m.district }})</div>
+                <div class="text-muted"><i class="fa-solid fa-id-card fa-xs"></i> {{ m.card_number }}</div>
+              </div>
+            </div>
+            {% empty %}
+            <p class="small text-muted mb-0">इस क्षेत्र में अभी कोई सदस्य उपलब्ध नहीं है।</p>
+            {% endfor %}
+            <a href="/team/join/" class="btn btn-outline-primary btn-sm w-100 mt-3 fw-bold">सदस्य (₹100) / पत्रकार बनें →</a>
+          </div>
+        </div>
 
         <!-- Visitor Counter Widget -->
         <div class="card shadow-sm">

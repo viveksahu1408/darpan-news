@@ -1,24 +1,25 @@
 {% extends 'frontend/base.html' %}
-{% block title %}सदस्य या रिपोर्टर बनें | मध्य भारत का आईना{% endblock %}
+{% load static %}
+{% block title %}सदस्य या पत्रकार बनें | मध्य भारत का आईना (MBKAAINA){% endblock %}
 
 {% block content %}
-<div class="container my-4" style="max-width: 720px;">
+<div class="container my-4" style="max-width: 750px;">
   {% for msg in messages %}
     <div class="alert alert-{{ msg.tags }} alert-dismissible fade show">{{ msg }}</div>
   {% endfor %}
 
   <div class="card shadow-sm">
     <div class="card-header bg-danger text-white fw-bold text-center py-3">
-      <h5 class="mb-0">हमारी टीम से जुड़ें (Member / Reporter Registration)</h5>
+      <h5 class="mb-0">मध्य भारत का आईना (MBKAAINA) — टीम पंजीयन</h5>
     </div>
     <div class="card-body p-4">
       <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         <div class="mb-3">
           <label class="form-label fw-bold">आप किस रूप में जुड़ना चाहते हैं? *</label>
-          <select name="role" id="roleSelect" class="form-select" onchange="toggleProof()">
-            <option value="member">सदस्य (Member) — तुरंत डिजिटल ID कार्ड प्राप्त करें</option>
-            <option value="reporter">रिपोर्टर / पत्रकार (Reporter) — एडमिन वेरिफिकेशन के बाद प्रेस कार्ड</option>
+          <select name="role" id="roleSelect" class="form-select fw-bold" onchange="toggleRoleFields()">
+            <option value="member">सदस्य (Member) — सदस्यता शुल्क ₹100 (QR Scan से भुगतान करें)</option>
+            <option value="reporter">पत्रकार / संवाददाता (Reporter) — संपादक वेरिफिकेशन के बाद प्रेस कार्ड</option>
           </select>
         </div>
 
@@ -63,11 +64,37 @@
             <label class="form-label fw-bold">पासपोर्ट साइज फोटो अपलोड करें *</label>
             <input type="file" name="photo" accept="image/*" class="form-control" required>
           </div>
+
+          <!-- Reporter ID Proof Section -->
           <div class="col-md-6" id="proofDiv" style="display:none;">
-            <label class="form-label fw-bold">आधार कार्ड / पहचान पत्र (रिपोर्टर के लिए) *</label>
+            <label class="form-label fw-bold">आधार कार्ड / पहचान पत्र (पत्रकार हेतु) *</label>
             <input type="file" name="id_proof" accept="image/*" class="form-control">
           </div>
         </div>
+
+        <!-- Member ₹100 PhonePe QR Payment Section -->
+        
+                <!-- Member ₹100 PhonePe QR Payment Section (Only Screenshot Required) -->
+        <div id="memberPaymentBox" class="mt-4 p-3 border border-2 border-primary rounded bg-light">
+          <h6 class="fw-bold text-primary text-center mb-2">💳 सदस्यता शुल्क: ₹100/- (QR Scan से भुगतान करें)</h6>
+          <div class="row align-items-center g-3">
+            <div class="col-md-5 text-center">
+              <img src="{% static 'images/payment_qr.png' %}" alt="PhonePe QR Dinesh Kumar Pandey" class="img-fluid rounded border shadow-sm" style="max-height: 230px;">
+              <div class="small fw-bold mt-1 text-dark">Dinesh Kumar Pandey</div>
+            </div>
+            <div class="col-md-7">
+              <p class="small text-dark mb-3">
+                <strong>स्टेप 1:</strong> बाईं ओर दिए गए QR कोड को PhonePe / Google Pay / Paytm से स्कैन करके <strong>₹100</strong> का भुगतान करें।<br><br>
+                <strong>स्टेप 2:</strong> भुगतान सफल होने के बाद उसका <strong>स्क्रीनशॉट (Screenshot)</strong> नीचे अपलोड करें और फॉर्म सबमिट कर दें। एडमिन वेरिफिकेशन के बाद आपका ID कार्ड बन जाएगा।
+              </p>
+              <div>
+                <label class="form-label fw-bold text-danger">पेमेंट का स्क्रीनशॉट अपलोड करें *</label>
+                <input type="file" name="payment_screenshot" accept="image/*" class="form-control">
+              </div>
+            </div>
+          </div>
+        </div>
+
 
         <button type="submit" class="btn btn-danger w-100 fw-bold py-2 mt-4">आवेदन जमा करें (Submit)</button>
       </form>
@@ -76,9 +103,10 @@
 </div>
 
 <script>
-  function toggleProof() {
+  function toggleRoleFields() {
     const role = document.getElementById('roleSelect').value;
     document.getElementById('proofDiv').style.display = (role === 'reporter') ? 'block' : 'none';
+    document.getElementById('memberPaymentBox').style.display = (role === 'member') ? 'block' : 'none';
   }
 </script>
 {% endblock %}

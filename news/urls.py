@@ -10,5 +10,7 @@ urlpatterns = [
     path('contact-us/', views.contact_us, name='contact_us'),
     path('privacy-policy/', views.privacy_policy, name='privacy_policy'),
     path('terms-conditions/', views.terms_conditions, name='terms_conditions'),
+    path('e-paper/', views.epaper_archive, name='epaper_archive'),
+
 ]
 

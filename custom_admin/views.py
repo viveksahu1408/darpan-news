@@ -49,7 +49,8 @@ def dashboard(request):
 
     categories = Category.objects.all().order_by('order', 'id')
     recent_news = NewsArticle.objects.all().order_by('-created_at')[:15]
-    pending_reporters = TeamMember.objects.filter(role='reporter', status='pending').order_by('-joined_at')
+    pending_reporters = TeamMember.objects.filter(role='reporter', status='pending').order_by('-joined_at')    
+    pending_members = TeamMember.objects.filter(role='member', status='pending').order_by('-joined_at')
     approved_team = TeamMember.objects.filter(status='approved').order_by('-joined_at')[:20]
     ads = Advertisement.objects.all().order_by('-created_at')
     videos = VideoNews.objects.all().order_by('-created_at')[:10]
@@ -134,7 +135,7 @@ def handle_reporter(request, member_id, action):
     if action == 'approve':
         member.status = 'approved'
         member.save()  # Save karte hi auto Press ID Card Number (MBA-RPT-...) ban jayega
-        messages.success(request, f'{member.full_name} को रिपोर्टर के रूप में Approve कर दिया गया! ID: {member.card_number}')
+        messages.success(request, f'{member.full_name} को Approve कर दिया गया! ID: {member.card_number}')
     elif action == 'reject':
         member.status = 'rejected'
         member.save()

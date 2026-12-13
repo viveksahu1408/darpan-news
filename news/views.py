@@ -23,52 +23,64 @@ def home(request):
 
     categories = Category.objects.all().order_by('order', 'id')
     breaking_news = NewsArticle.objects.filter(is_breaking=True).order_by('-created_at')[:8]
-    featured_news = NewsArticle.objects.filter(is_featured=True).order_by('-created_at')[:5]
-    latest_news = NewsArticle.objects.all().order_by('-created_at')[:20]
-    videos = VideoNews.objects.all().order_by('-created_at')[:6]
+    
+    # Top 6 Latest News (Upar ke main section ke liye)
+    top_latest_news = NewsArticle.objects.all().order_by('-created_at')[:6]
+    
+    # Har Category ki 4-4 latest khabrein (Category-wise blocks ke liye)
+    category_sections = []
+    for cat in categories:
+        cat_articles = NewsArticle.objects.filter(category=cat).order_by('-created_at')[:4]
+        if cat_articles.exists():
+            category_sections.append({
+                'category': cat,
+                'articles': cat_articles,
+            })
+
+    videos = VideoNews.objects.all().order_by('-created_at')[:4]
     latest_epaper = EPaper.objects.order_by('-publish_date').first()
 
-    # Ads (Top, Sidebar Slider, In-Article)
-    top_ads = Advertisement.objects.filter(position='top_banner', is_active=True)
-    sidebar_ads = Advertisement.objects.filter(position='sidebar_slider', is_active=True)
-
-    # Gaon / Tehsil Search for Members & Reporters on Home Page
+    # Gaon / Tehsil Search — पत्रकार (Reporters) और सदस्य (Members) की अलग-अलग सूची
     village_query = request.GET.get('gaon', '').strip()
-    team_list = TeamMember.objects.filter(status='approved').order_by('-joined_at')
+    reporters_qs = TeamMember.objects.filter(status='approved', role='reporter').order_by('-joined_at')
+    members_qs = TeamMember.objects.filter(status='approved', role='member').order_by('-joined_at')
+
     if village_query:
-        team_list = team_list.filter(
+        location_filter = (
             Q(village__icontains=village_query) |
             Q(tehsil__icontains=village_query) |
             Q(district__icontains=village_query)
         )
+        reporters_list = reporters_qs.filter(location_filter)
+        members_list = members_qs.filter(location_filter)
     else:
-        team_list = team_list[:12]
+        reporters_list = reporters_qs[:8]
+        members_list = members_qs[:10]
 
-    # Visitor Stats (Today, Weekly, Monthly, Overall)
+    # Visitor Stats
     today = timezone.localdate()
-    week_ago = today - timedelta(days=7)
-    month_ago = today - timedelta(days=30)
     stats = {
         'today': SiteVisit.objects.filter(visit_date=today).count(),
-        'weekly': SiteVisit.objects.filter(visit_date__gte=week_ago).count(),
-        'monthly': SiteVisit.objects.filter(visit_date__gte=month_ago).count(),
+        'weekly': SiteVisit.objects.filter(visit_date__gte=today - timedelta(days=7)).count(),
+        'monthly': SiteVisit.objects.filter(visit_date__gte=today - timedelta(days=30)).count(),
         'overall': SiteVisit.objects.count(),
     }
 
     context = {
-        'categories': categories,
         'breaking_news': breaking_news,
-        'featured_news': featured_news,
-        'latest_news': latest_news,
+        'latest_news': top_latest_news,
+        'category_sections': category_sections,
         'videos': videos,
         'latest_epaper': latest_epaper,
-        'top_ads': top_ads,
-        'sidebar_ads': sidebar_ads,
-        'team_list': team_list,
+        'reporters_list': reporters_list,
+        'members_list': members_list,
+        'total_reporters_count': reporters_qs.count(),
+        'total_members_count': members_qs.count(),
         'village_query': village_query,
         'stats': stats,
     }
     return render(request, 'frontend/home.html', context)
+
 
 
 def category_news(request, slug):
@@ -120,3 +132,14 @@ def privacy_policy(request):
 def terms_conditions(request):
     categories = Category.objects.all().order_by('order', 'id')
     return render(request, 'frontend/terms.html', {'categories': categories})
+
+def epaper_archive(request):
+    filter_date = request.GET.get('date', '').strip()
+    epapers = EPaper.objects.all().order_by('-publish_date')
+    if filter_date:
+        epapers = epapers.filter(publish_date=filter_date)
+
+    return render(request, 'frontend/epaper.html', {
+        'epapers': epapers,
+        'filter_date': filter_date,
+    })

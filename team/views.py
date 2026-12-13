@@ -16,24 +16,28 @@ def join_team(request):
         full_address = request.POST.get('full_address', '').strip()
         photo = request.FILES.get('photo')
         id_proof = request.FILES.get('id_proof')
+        payment_screenshot = request.FILES.get('payment_screenshot')
 
         if not (full_name and mobile and village and tehsil and photo):
-            messages.error(request, 'कृपया सभी ज़रूरी जानकारी और फोटो अपलोड करें!')
+            messages.error(request, 'कृपया सभी ज़रूरी जानकारी और अपनी फोटो अपलोड करें!')
             return redirect('join_team')
 
-        # Member turant approve hoga; Reporter ke liye Admin approval lagega
-        status = 'approved' if role == 'member' else 'pending'
+        if role == 'member' and not payment_screenshot:
+            messages.error(request, 'सदस्यता शुल्क ₹100 जमा करके पेमेंट का स्क्रीनशॉट अवश्य अपलोड करें!')
+            return redirect('join_team')
+
         designation = 'सक्रिय सदस्य' if role == 'member' else f'संवाददाता ({tehsil})'
 
-        member = TeamMember.objects.create(
+        TeamMember.objects.create(
             role=role,
-            status=status,
+            status='pending',  # Admin पेमेंट / ID चेक करके Approve करेगा
             full_name=full_name,
             father_name=father_name,
             mobile=mobile,
             blood_group=blood_group,
             photo=photo,
             id_proof=id_proof,
+            payment_screenshot=payment_screenshot,
             village=village,
             tehsil=tehsil,
             district=district,
@@ -42,13 +46,16 @@ def join_team(request):
         )
 
         if role == 'member':
-            return redirect('view_id_card', card_number=member.card_number)
+            messages.success(
+                request,
+                f'धन्यवाद {full_name}! आपका ₹100 सदस्यता आवेदन और पेमेंट स्क्रीनशॉट प्राप्त हो गया है। एडमिन अप्रूवल के बाद आपका MBKAAINA सदस्य ID कार्ड सक्रिय हो जाएगा।'
+            )
         else:
             messages.success(
                 request,
-                f'धन्यवाद {full_name}! आपका रिपोर्टर आवेदन प्राप्त हो गया है। एडमिन वेरिफिकेशन के बाद आपका प्रेस आईडी कार्ड जारी होगा।'
+                f'धन्यवाद {full_name}! आपका पत्रकार आवेदन प्राप्त हो गया है। संपादक वेरिफिकेशन के बाद आपका MBKAAINA प्रेस कार्ड जारी होगा।'
             )
-            return redirect('join_team')
+        return redirect('join_team')
 
     return render(request, 'frontend/join.html')
 
