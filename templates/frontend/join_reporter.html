@@ -1,0 +1,78 @@
+{% extends 'frontend/base.html' %}
+{% block title %}पत्रकार / संवाददाता आवेदन | मध्य भारत का आईना{% endblock %}
+
+{% block content %}
+<div class="container my-4" style="max-width: 780px;">
+  {% for msg in messages %}
+    <div class="alert alert-{{ msg.tags }} alert-dismissible fade show">{{ msg }}</div>
+  {% endfor %}
+
+  <div class="card shadow border-danger">
+    <div class="card-header bg-danger text-white text-center py-3">
+      <h4 class="fw-bold mb-0">🎙️ पत्रकार / संवाददाता पंजीयन फॉर्म</h4>
+      <small>मध्य भारत का आईना (MBKAAINA) • आपके दस्तावेज़ पूर्णतः सुरक्षित एवं गोपनीय रखे जाएंगे</small>
+    </div>
+    <div class="card-body p-4">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-bold">पूरा नाम *</label>
+            <input type="text" name="full_name" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">पिता का नाम</label>
+            <input type="text" name="father_name" class="form-control">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">मोबाइल नंबर (WhatsApp) *</label>
+            <input type="tel" name="mobile" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">ब्लड ग्रुप</label>
+            <select name="blood_group" class="form-select">
+              <option value="">चुनें</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-bold">गाँव / क्षेत्र *</label>
+            <input type="text" name="village" class="form-control" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-bold">तहसील / ब्लॉक *</label>
+            <input type="text" name="tehsil" class="form-control" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-bold">जिला *</label>
+            <input type="text" name="district" value="कटनी" class="form-control" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-bold">राज्य *</label>
+            <input type="text" name="state" value="मध्य प्रदेश" class="form-control" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-bold">पूरा पता *</label>
+            <textarea name="full_address" rows="2" class="form-control" required></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">पासपोर्ट साइज फोटो *</label>
+            <input type="file" name="photo" accept="image/*" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">पहचान पत्र / ID Proof (आधार / वोटर ID) *</label>
+            <input type="file" name="id_proof" accept="image/*" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="alert alert-light border mt-3 small">
+          🔒 <strong>सुरक्षा सूचना:</strong> आपके द्वारा अपलोड किए गए पहचान पत्र केवल संपादक मंडल द्वारा सत्यापन हेतु सुरक्षित रखे जाएंगे और किसी भी सार्वजनिक पेज पर नहीं दिखाए जाएंगे।
+        </div>
+
+        <button type="submit" class="btn btn-danger btn-lg w-100 fw-bold mt-2">पत्रकार आवेदन जमा करें</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

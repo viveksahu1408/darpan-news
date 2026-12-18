@@ -1,0 +1,90 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}वार्षिक सदस्य बनें (₹120) | मध्य भारत का आईना{% endblock %}
+
+{% block content %}
+<div class="container my-4" style="max-width: 780px;">
+  {% for msg in messages %}
+    <div class="alert alert-{{ msg.tags }} alert-dismissible fade show">{{ msg }}</div>
+  {% endfor %}
+
+  <div class="card shadow border-primary">
+    <div class="card-header bg-primary text-white text-center py-3">
+      <h4 class="fw-bold mb-0">🌟 वार्षिक सदस्यता आवेदन — ₹120/- (अवधि: 1 वर्ष)</h4>
+      <small>मध्य भारत का आईना (MBKAAINA) • आपकी आवाज़, जनता का विश्वास</small>
+    </div>
+    <div class="card-body p-4">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-bold">पूरा नाम *</label>
+            <input type="text" name="full_name" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">पिता / पति का नाम</label>
+            <input type="text" name="father_name" class="form-control">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">मोबाइल नंबर (WhatsApp) *</label>
+            <input type="tel" name="mobile" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">ब्लड ग्रुप</label>
+            <select name="blood_group" class="form-select">
+              <option value="">चुनें</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-bold">गाँव / मोहल्ला *</label>
+            <input type="text" name="village" class="form-control" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-bold">तहसील / ब्लॉक *</label>
+            <input type="text" name="tehsil" class="form-control" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-bold">जिला *</label>
+            <input type="text" name="district" value="कटनी" class="form-control" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-bold">राज्य *</label>
+            <input type="text" name="state" value="मध्य प्रदेश" class="form-control" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-bold">पूरा पता *</label>
+            <textarea name="full_address" rows="2" class="form-control" required></textarea>
+          </div>
+          <div class="col-md-12">
+            <label class="form-label fw-bold">पासपोर्ट साइज फोटो अपलोड करें *</label>
+            <input type="file" name="photo" accept="image/*" class="form-control" required>
+          </div>
+        </div>
+
+        <!-- ₹120 PhonePe QR Payment Box -->
+        <div class="mt-4 p-3 border border-2 border-primary rounded bg-light">
+          <h6 class="fw-bold text-primary text-center mb-3">💳 वार्षिक सदस्यता शुल्क: ₹120/- (QR Scan से भुगतान करें)</h6>
+          <div class="row align-items-center g-3">
+            <div class="col-md-5 text-center">
+              <img src="{% static 'images/payment_qr.png' %}" alt="PhonePe QR" class="img-fluid rounded border shadow-sm" style="max-height: 220px;">
+              <div class="small fw-bold mt-1 text-dark">Dinesh Kumar Pandey</div>
+            </div>
+            <div class="col-md-7">
+              <p class="small text-dark mb-3">
+                <strong>स्टेप 1:</strong> QR कोड को PhonePe / Google Pay / Paytm से स्कैन करके <strong>₹120</strong> का भुगतान करें।<br><br>
+                <strong>स्टेप 2:</strong> भुगतान सफल होने के बाद उसका <strong>स्क्रीनशॉट</strong> नीचे अपलोड करें। सत्यापन के बाद आपका ID कार्ड व प्रमाण पत्र तैयार हो जाएगा।
+              </p>
+              <label class="form-label fw-bold text-danger">पेमेंट का स्क्रीनशॉट अपलोड करें *</label>
+              <input type="file" name="payment_screenshot" accept="image/*" class="form-control" required>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold mt-4">₹120 सदस्यता आवेदन जमा करें</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

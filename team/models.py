@@ -1,4 +1,6 @@
 from django.db import models
+from django.utils import timezone
+from datetime import timedelta
 import uuid
 
 
@@ -24,29 +26,35 @@ class TeamMember(models.Model):
     photo = models.ImageField(upload_to='team_photos/')
     id_proof = models.ImageField(upload_to='id_proofs/', blank=True, null=True)
 
-    # ₹100 Membership Payment Details
-    payment_amount = models.PositiveIntegerField(default=100)
-    utr_number = models.CharField(max_length=100, blank=True, help_text='PhonePe / UPI Transaction ID')
+    # ₹120 Annual Membership Payment Details
+    payment_amount = models.PositiveIntegerField(default=120)
     payment_screenshot = models.ImageField(upload_to='payment_proofs/', blank=True, null=True)
 
-    # Location Details
+    # Location Details (जिला एवं राज्यवार नेटवर्क के लिए)
     village = models.CharField(max_length=100)
     tehsil = models.CharField(max_length=100)
     district = models.CharField(max_length=100, default='कटनी')
     state = models.CharField(max_length=100, default='मध्य प्रदेश')
     full_address = models.TextField()
 
-    # ID Card Details (Short Name: MBKAAINA)
-    designation = models.CharField(max_length=100, default='सक्रिय सदस्य')
+    # ID Card & Official Letters Details
+    designation = models.CharField(max_length=100, default='वार्षिक सदस्य')
     card_number = models.CharField(max_length=30, unique=True, blank=True)
     verify_token = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     joined_at = models.DateTimeField(auto_now_add=True)
+    approved_date = models.DateField(null=True, blank=True)
+    valid_until = models.DateField(null=True, blank=True)
 
     def save(self, *args, **kwargs):
-        if self.status == 'approved' and not self.card_number:
-            prefix = 'MBKAAINA-RPT' if self.role == 'reporter' else 'MBKAAINA-MEM'
-            count = TeamMember.objects.filter(role=self.role).count() + 101
-            self.card_number = f"{prefix}-{count}"
+        if self.status == 'approved':
+            if not self.card_number:
+                prefix = 'MBKAAINA-RPT' if self.role == 'reporter' else 'MBKAAINA-MEM'
+                count = TeamMember.objects.filter(role=self.role).count() + 101
+                self.card_number = f"{prefix}-{count}"
+            if not self.approved_date:
+                self.approved_date = timezone.localdate()
+            if not self.valid_until:
+                self.valid_until = self.approved_date + timedelta(days=365)
         super().save(*args, **kwargs)
 
     def __str__(self):

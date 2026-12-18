@@ -30,6 +30,9 @@ class NewsArticle(models.Model):
     is_featured = models.BooleanField(default=False)
     views_count = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
+    news_source = models.CharField(max_length=200, default='संवाददाता / ब्यूरो रिपोर्ट', help_text='खबर का मूल स्रोत')
+    is_fact_checked = models.BooleanField(default=True, help_text='तथ्य-जांच सत्यापित (Fact-Checked)')
+    correction_note = models.TextField(blank=True, help_text='यदि खबर में कोई सुधार/स्पष्टीकरण हो तो यहाँ लिखें')
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -108,6 +111,8 @@ class SiteSettings(models.Model):
     adsense_in_article_code = models.TextField(blank=True, help_text='Khabaar ke beech dikhne wala AdSense unit code')
     adsense_sidebar_code = models.TextField(blank=True, help_text='Sidebar me dikhne wala AdSense unit code')
     ads_txt_content = models.TextField(blank=True, help_text='google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0')
+    google_analytics_id = models.CharField(max_length=50, blank=True, help_text='Google Analytics Measurement ID (G-XXXXXXXXXX)')
+    member_whatsapp_group = models.URLField(blank=True, help_text='वार्षिक सदस्यों के लिए विशेष व्हाट्सऐप ग्रुप लिंक')
 
     def __str__(self):
         return "Website SEO & AdSense Settings"

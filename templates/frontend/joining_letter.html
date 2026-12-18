@@ -1,0 +1,102 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}ज्वाइनिंग लेटर — {{ member.full_name }} | मध्य भारत का आईना{% endblock %}
+
+{% block extra_css %}
+<style>
+  .letter-page {
+    max-width: 820px; margin: 0 auto; background: #fff;
+    border: 2px solid #b91c1c; padding: 32px; border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+  .letter-strip { background: #7f1d1d; color: #fff; font-weight: 800; padding: 6px 28px; border-radius: 25px; display: inline-block; font-size: 20px; }
+  .official-seal {
+    color: #1e40af; text-align: center; line-height: 1.25;
+    border: 1.5px solid #1e40af; border-radius: 8px; padding: 6px 14px;
+    display: inline-block;
+  }
+  .sig-img { max-height: 55px; mix-blend-mode: multiply; }
+  @media print {
+    nav, footer, .top-utility-bar, .official-header, .no-print { display: none !important; }
+    body { background: #fff; }
+    .letter-page { box-shadow: none; border-width: 1px; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+  <div class="text-center mb-3 no-print">
+    <button onclick="window.print()" class="btn btn-danger fw-bold px-4">
+      <i class="fa-solid fa-print"></i> ज्वाइनिंग लेटर प्रिंट / PDF डाउनलोड करें
+    </button>
+    <a href="{% url 'view_pro_letter' member.card_number %}" class="btn btn-dark fw-bold ms-2">PRO लेटर देखें</a>
+  </div>
+
+  <div class="letter-page">
+    <div class="text-center border-bottom border-3 border-danger pb-2">
+      <div class="small fw-bold">जनहित • जनसमस्या • जनस्वर | RNI/PRGI REG. NO.: MPHIN/26/3647</div>
+      <div class="d-flex justify-content-center align-items-center gap-2 mt-1">
+        <img src="{% static 'images/logo.png' %}" width="56" height="56" class="rounded-circle border border-danger">
+        <h2 class="fw-bold text-danger mb-0">मध्य भारत का आईना</h2>
+      </div>
+      <div class="small fw-bold text-primary">साप्ताहिक समाचार पत्र एवं डिजिटल न्यूज़ पोर्टल — आपकी आवाज़, जनता का विश्वास!</div>
+      <div class="bg-dark text-warning small py-1 px-3 rounded mt-2 d-inline-block">
+        🌐 www.mbkaaina.com &nbsp;|&nbsp; 📞 7999395072
+      </div>
+    </div>
+
+    <div class="text-center my-3"><span class="letter-strip">ज्वाइनिंग लेटर</span></div>
+
+    <div class="d-flex justify-content-between fw-bold small mb-3">
+      <span>पत्र क्रमांक : MBA/JL/{{ member.id }}/2026</span>
+      <span>दिनांक : {{ member.approved_date|date:"d/m/Y" }}</span>
+    </div>
+
+    <p class="mb-2"><strong>सेवा में,</strong><br>
+      श्री/श्रीमती <strong>{{ member.full_name }}</strong><br>
+      पता : {{ member.full_address }}, {{ member.village }}, {{ member.tehsil }}, जिला: {{ member.district }} ({{ member.state }})
+    </p>
+
+    <p class="fw-bold bg-light p-2 border-start border-4 border-danger">
+      विषय : मध्य भारत का आईना में पत्रकार (संवाददाता) के रूप में जुड़ने संबंधी नियुक्ति पत्र।
+    </p>
+
+    <p><strong>महोदय/महोदया,</strong></p>
+    <p class="lh-lg">
+      हमें यह बताते हुए प्रसन्नता है कि आपके आवेदन एवं आवश्यक औपचारिकताओं की समीक्षा के उपरांत आपको <strong>“मध्य भारत का आईना”</strong> (साप्ताहिक समाचार पत्र एवं डिजिटल न्यूज़ पोर्टल) के साथ बतौर <strong>{{ member.designation }}</strong> (आईडी नं.: <strong>{{ member.card_number }}</strong>) के रूप में जुड़ने हेतु अनुमोदित किया गया है।
+    </p>
+
+    <div class="border border-danger rounded p-3 my-3 bg-light">
+      <div class="fw-bold text-white bg-danger d-inline-block px-3 py-1 rounded-pill small mb-2">आपकी प्रमुख जिम्मेदारियां</div>
+      <ul class="small mb-0 lh-lg">
+        <li>अपने निर्धारित क्षेत्र से निष्पक्ष, तथ्यात्मक और जनहित से जुड़ी समाचार रिपोर्ट, फोटो एवं वीडियो भेजना।</li>
+        <li>जनसमस्याओं, स्थानीय मुद्दों और महत्वपूर्ण घटनाओं को प्राथमिकता से कवर करना।</li>
+        <li>समाचार की सत्यता सुनिश्चित करना एवं विश्वसनीय स्रोतों के साथ तथ्यों की पुष्टि करना।</li>
+        <li>मीडिया की आचार-संहिता, संगठन की नीतियों एवं लागू कानूनों का पालन करना।</li>
+        <li>संस्था की छवि, विश्वसनीयता और जनविश्वास को बनाए रखने में सहयोग करना।</li>
+      </ul>
+    </div>
+
+    <p class="lh-lg">
+      आपकी ज्वाइनिंग की प्रभावी तिथि : <strong>{{ member.approved_date|date:"d/m/Y" }}</strong> से <strong>{{ member.valid_until|date:"d/m/Y" }}</strong> तक मानी जाएगी। हम आपके उज्ज्वल एवं सफल कार्यकाल की शुभकामनाएं देते हैं।
+    </p>
+
+    <div class="row align-items-end mt-4 pt-3">
+      <div class="col-6">
+        <div class="official-seal">
+          <div class="fw-bold" style="font-size: 14px;">संपादक</div>
+          <div class="fw-bold" style="font-size: 13px;">मध्य भारत का आईना</div>
+          <div style="font-size: 11px;">साप्ताहिक समाचार पत्र</div>
+        </div>
+      </div>
+      <div class="col-6 text-end">
+        <div class="small fw-bold mb-1">भवदीय,</div>
+        <img src="{% static 'images/signature.png' %}" alt="Signature" class="sig-img mb-1">
+        <div class="fw-bold text-danger">दिनेश कुमार पांडेय</div>
+        <div class="small fw-bold">संपादक — मध्य भारत का आईना</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

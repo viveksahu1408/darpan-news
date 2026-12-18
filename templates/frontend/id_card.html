@@ -1,62 +1,124 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ID Card - {{ member.full_name }}</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body { background: #e5e7eb; font-family: 'Segoe UI', sans-serif; }
-    .id-card {
-      width: 340px; margin: 20px auto; background: #fff; border-radius: 14px;
-      overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.18); border: 2px solid #dc2626;
-    }
-    .card-top { background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; text-align: center; padding: 14px 10px; }
-    .role-strip { background: #facc15; color: #111827; font-weight: 800; text-align: center; padding: 4px; letter-spacing: 1px; }
-    .photo-box { width: 105px; height: 115px; border: 3px solid #dc2626; border-radius: 8px; object-fit: cover; margin: 12px auto 6px; display: block; }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #fff; }
-      .id-card { box-shadow: none; margin: 0 auto; }
-    }
-  </style>
-</head>
-<body>
-  <div class="container text-center mt-3 no-print">
-    <button onclick="window.print()" class="btn btn-danger fw-bold">🖨️ ID कार्ड प्रिंट / PDF सेव करें</button>
-    <a href="/" class="btn btn-dark">होम पेज पर जाएं</a>
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}डिजिटल ID कार्ड — {{ member.full_name }} | मध्य भारत का आईना{% endblock %}
+
+{% block extra_css %}
+<style>
+  .id-card-wrapper { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+  .id-box {
+    width: 340px; min-height: 510px; background: #fff; border: 2px solid #b91c1c;
+    border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .id-front-header { background: linear-gradient(135deg, #b91c1c, #7f1d1d); color: #fff; padding: 12px; text-align: center; }
+  .id-back-header { background: #991b1b; color: #fff; font-weight: 800; padding: 8px 18px; border-radius: 20px; display: inline-block; font-size: 15px; }
+  .back-rules { list-style: none; padding: 0; margin: 14px 0; text-align: left; font-size: 12.5px; color: #1e293b; }
+  .back-rules li { margin-bottom: 8px; padding-left: 16px; position: relative; line-height: 1.4; }
+  .back-rules li::before { content: "●"; color: #dc2626; position: absolute; left: 0; font-size: 10px; top: 2px; }
+  @media print {
+    nav, footer, .top-utility-bar, .official-header, .no-print { display: none !important; }
+    body { background: #fff; }
+    .id-box { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+  <div class="text-center mb-3 no-print">
+    <button onclick="window.print()" class="btn btn-danger fw-bold px-4">
+      <i class="fa-solid fa-print"></i> ID कार्ड प्रिंट / PDF डाउनलोड करें (Front + Back)
+    </button>
+    {% if member.role == 'member' %}
+      <a href="{% url 'view_certificate' member.card_number %}" class="btn btn-warning fw-bold ms-2">
+        <i class="fa-solid fa-award"></i> सदस्य प्रमाण पत्र देखें
+      </a>
+    {% else %}
+      <a href="{% url 'view_joining_letter' member.card_number %}" class="btn btn-primary fw-bold ms-2">
+        <i class="fa-solid fa-file-signature"></i> ज्वाइनिंग लेटर
+      </a>
+      <a href="{% url 'view_pro_letter' member.card_number %}" class="btn btn-dark fw-bold ms-2">
+        <i class="fa-solid fa-envelope-open-text"></i> PRO लेटर
+      </a>
+    {% endif %}
   </div>
 
-  <div class="id-card">
-        <div class="card-top">
-      <h5 class="fw-bold mb-0">मध्य भारत का आईना</h5>
-      <small style="font-size:11px;">जनता की आवाज़ - सच के साथ | RNI: MPHIN/26/3647</small>
-    </div>
+  <div class="id-card-wrapper">
+    <!-- FRONT SIDE (जैसा पहले था) -->
+    <div class="id-box">
+      <div class="id-front-header">
+        <div style="font-size: 10px; color: #fde047;">RNI/PRGI REG. NO.: MPHIN/26/3647</div>
+        <h5 class="fw-bold mb-0">मध्य भारत का आईना</h5>
+        <small style="font-size: 11px;">साप्ताहिक समाचार पत्र • जनता की आवाज़ - सच के साथ</small>
+      </div>
 
-    <div class="role-strip">
-      {% if member.role == 'reporter' %}PRESS / REPORTER ID{% else %}OFFICIAL MEMBER ID{% endif %}
-    </div>
-    <div class="p-3 text-center">
-      <img src="{{ member.photo.url }}" class="photo-box" alt="{{ member.full_name }}">
-      <h5 class="fw-bold text-dark mb-0">{{ member.full_name }}</h5>
-      <span class="badge bg-danger mb-2">{{ member.designation }}</span>
+      <div class="p-3 text-center flex-grow-1">
+        <span class="badge {% if member.role == 'reporter' %}bg-danger{% else %}bg-primary{% endif %} px-3 py-1 mb-2 fs-6">
+          {% if member.role == 'reporter' %}PRESS REPORTER{% else %}ANNUAL MEMBER{% endif %}
+        </span>
+        <div>
+          <img src="{{ member.photo.url }}" width="105" height="115" class="rounded border border-2 border-danger shadow-sm" style="object-fit: cover;">
+        </div>
+        <h5 class="fw-bold text-dark mt-2 mb-0">{{ member.full_name }}</h5>
+        <div class="text-danger fw-bold small mb-2">{{ member.designation }}</div>
 
-      <table class="table table-sm table-borderless text-start small mt-2 mb-2">
-        <tr><th width="38%">ID नं.:</th><td class="fw-bold text-danger">{{ member.card_number }}</td></tr>
-        <tr><th>मोबाइल:</th><td>{{ member.mobile }}</td></tr>
-        {% if member.blood_group %}<tr><th>ब्लड ग्रुप:</th><td class="text-danger fw-bold">{{ member.blood_group }}</td></tr>{% endif %}
-        <tr><th>क्षेत्र:</th><td>{{ member.village }}, {{ member.tehsil }} ({{ member.district }})</td></tr>
-      </table>
+        <table class="table table-sm table-borderless text-start small mb-0">
+          <tr><td class="text-muted fw-bold">आईडी नं.:</td><td class="fw-bold">{{ member.card_number }}</td></tr>
+          <tr><td class="text-muted fw-bold">क्षेत्र:</td><td>{{ member.village }}, {{ member.tehsil }}</td></tr>
+          <tr><td class="text-muted fw-bold">जिला / राज्य:</td><td>{{ member.district }}, {{ member.state }}</td></tr>
+          {% if member.blood_group %}<tr><td class="text-muted fw-bold">ब्लड ग्रुप:</td><td class="text-danger fw-bold">{{ member.blood_group }}</td></tr>{% endif %}
+          <tr><td class="text-muted fw-bold">जारी दिनांक:</td><td>{{ member.approved_date|date:"d/m/Y" }} से {{ member.valid_until|date:"d/m/Y" }}</td></tr>
+        </table>
+      </div>
 
-      <div class="d-flex justify-content-between align-items-center border-top pt-2 mt-2">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=75x75&data={{ verify_url|urlencode }}" width="68" height="68" alt="QR">
-        <div class="text-end small">
-          <div class="fw-bold text-danger">मुख्य संपादक</div>
-          <div class="text-muted" style="font-size:11px;">कटनी, मध्य प्रदेश</div>
-          <div class="text-success fw-bold" style="font-size:10px;">✔ QR Verified Card</div>
+      <div class="px-3 pb-2 d-flex justify-content-between align-items-end border-top pt-2 bg-light">
+        <div>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=65x65&data={{ verify_url|urlencode }}" width="62" height="62" alt="QR Verify">
+          <div style="font-size: 9px;" class="text-muted">Scan to Verify</div>
+        </div>
+        <div class="text-end">
+          <img src="{% static 'images/signature.png' %}" style="max-height: 40px; mix-blend-mode: multiply;" alt="Signature">
+          <div class="fw-bold text-danger small">दिनेश कुमार पांडेय</div>
+          <div style="font-size: 10px;" class="text-dark fw-semibold">संपादक — मध्य भारत का आईना</div>
+          <div style="font-size: 9px;" class="text-muted">साप्ताहिक समाचार पत्र</div>
         </div>
       </div>
     </div>
+
+    <!-- BACK SIDE (क्लाइंट द्वारा भेजी गई इमेज के अनुसार) -->
+    <div class="id-box text-center">
+      <div class="p-3 flex-grow-1">
+        <div class="id-back-header">महत्वपूर्ण निर्देश</div>
+        <ul class="back-rules">
+          <li>यह पहचान पत्र केवल अधिकृत प्रतिनिधि को जारी किया गया है।</li>
+          <li>यह कार्ड किसी अन्य व्यक्ति को हस्तांतरित नहीं किया जा सकता।</li>
+          <li>पत्रकार कर्तव्य पालन के दौरान इस कार्ड को साथ रखें।</li>
+          <li>इस कार्ड का दुरुपयोग पाए जाने पर यह तत्काल निरस्त कर दिया जाएगा।</li>
+          <li>पत्रकारिता आचार संहिता का पालन करना अनिवार्य है।</li>
+          <li>कृपया सहयोग करें एवं सही जानकारी प्रदान करें।</li>
+        </ul>
+
+        <hr class="border-danger my-2">
+        <img src="{% static 'images/logo.png' %}" width="60" height="60" class="rounded-circle border border-danger mb-1">
+        <h5 class="fw-black text-danger fw-bold mb-0">मध्य भारत का आईना</h5>
+        <span class="badge bg-primary" style="font-size: 10px;">जनता की आवाज़ - सच के साथ</span>
+        <div class="small fw-bold text-dark mt-1">साप्ताहिक समाचार पत्र</div>
+      </div>
+
+      <div class="px-3 pb-2">
+        <div class="border border-danger rounded-3 p-2 mb-2 bg-light text-start">
+          <div class="text-center mb-1">
+            <span class="badge bg-danger px-3">संपर्क के लिए</span>
+          </div>
+          <div class="small fw-bold text-dark"><i class="fa-solid fa-phone text-danger me-1"></i> संपर्क (संपादक) : 7999395072</div>
+          <div class="small fw-bold text-dark mt-1"><i class="fa-brands fa-youtube text-danger me-1"></i> YouTube चैनल : @madhyabharatkaaina</div>
+        </div>
+      </div>
+
+      <div class="bg-danger text-white fw-bold py-2 small">
+        <i class="fa-solid fa-location-dot"></i> कटनी, मध्यप्रदेश
+      </div>
+    </div>
   </div>
-</body>
-</html>
+</div>
+{% endblock %}

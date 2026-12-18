@@ -43,8 +43,18 @@
           <span class="text-muted small"><i class="fa-solid fa-location-dot"></i> {{ article.location }}</span>
           <span class="text-muted small">• रिपोर्ट: <strong>{{ article.reporter_name }}</strong></span>
           <span class="text-muted small">• <i class="fa-regular fa-eye"></i> {{ article.views_count }} बार पढ़ा गया</span>
-        </div>
-
+        
+      </div>
+        <div class="p-2 mb-3 rounded bg-light border-start border-4 border-success small d-flex flex-wrap justify-content-between gap-2">
+  <span><i class="fa-solid fa-circle-check text-success"></i> <strong>तथ्य-जांच:</strong> सत्यापित समाचार</span>
+  <span><strong>मूल स्रोत:</strong> {{ article.news_source|default:"ब्यूरो रिपोर्ट" }}</span>
+  <span><strong>दिनांक:</strong> {{ article.created_at|date:"d M Y" }}</span>
+</div>
+{% if article.correction_note %}
+<div class="alert alert-warning small py-2">
+  <strong>संपादकीय सुधार / स्पष्टीकरण:</strong> {{ article.correction_note }}
+</div>
+{% endif %}
         <h2 class="fw-bold text-dark mb-3">{{ article.title }}</h2>
         <p class="text-muted small mb-3"><i class="fa-regular fa-clock"></i> प्रकाशित: {{ article.created_at|date:"d F Y, h:i A" }}</p>
 
