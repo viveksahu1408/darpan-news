@@ -110,18 +110,27 @@
                   <label class="form-label fw-bold small">संक्षिप्त परिचय (Short Summary)</label>
                   <input type="text" name="summary" class="form-control" placeholder="2 लाइन में खबर का सार...">
                 </div>
-                <div class="d-flex flex-wrap gap-2 mb-2">
-  <label class="btn btn-sm btn-outline-primary fw-bold mb-0">
-    <i class="fa-solid fa-image"></i> डिवाइस से फोटो जोड़ें (बीच में)
-    <input type="file" id="inlineImgInput" accept="image/*" hidden>
-  </label>
-  <button type="button" class="btn btn-sm btn-outline-danger fw-bold" onclick="insertPromptTag('yt')">
-    <i class="fa-brands fa-youtube"></i> YouTube वीडियो जोड़ें
-  </button>
-  <button type="button" class="btn btn-sm btn-outline-success fw-bold" onclick="insertPromptTag('img')">
-    <i class="fa-solid fa-link"></i> Image URL जोड़ें
-  </button>
-</div>
+
+                <!-- Inline Media Buttons + Restored Full News Content Box -->
+                <div class="col-12">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <label class="btn btn-sm btn-outline-primary fw-bold mb-0">
+                      <i class="fa-solid fa-image"></i> डिवाइस से फोटो जोड़ें (बीच में)
+                      <input type="file" id="inlineImgInput" accept="image/*" hidden>
+                    </label>
+                    <button type="button" class="btn btn-sm btn-outline-danger fw-bold" onclick="insertPromptTag('yt')">
+                      <i class="fa-brands fa-youtube"></i> YouTube वीडियो जोड़ें
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-success fw-bold" onclick="insertPromptTag('img')">
+                      <i class="fa-solid fa-link"></i> Image URL जोड़ें
+                    </button>
+                  </div>
+                  <label class="form-label fw-bold small">पूरी खबर (Full News Content) *</label>
+                  <textarea name="content" id="newsContentBox" rows="7" class="form-control" placeholder="यहाँ पूरी खबर लिखें..." required></textarea>
+                  <small class="text-muted d-block mt-1">
+                    💡 <strong>टिप:</strong> बीच में कहीं भी सीधे <strong>YouTube लिंक</strong> पेस्ट करने पर वह वीडियो बनकर दिखेगा। फोटो के लिए ऊपर के बटन दबाएं या लिखें: <code>[IMG:फोटो-का-लिंक]</code>
+                  </small>
+                </div>
 
                 <div class="col-md-6">
                   <div class="form-check form-switch">
@@ -161,16 +170,16 @@
 
       <!-- TAB 2: REPORTER & MEMBER APPROVAL & TEAM LIST -->
       <div class="tab-pane fade" id="tabTeam">
-        <!-- 1. Pending ₹100 Members Approval -->
+        <!-- 1. Pending Members Approval -->
         <div class="card shadow-sm mb-4">
-          <div class="card-header bg-primary text-white fw-bold">नए सदस्य आवेदन — ₹100 पेमेंट अप्रूवल (Pending Members)</div>
+          <div class="card-header bg-primary text-white fw-bold">नए सदस्य आवेदन — ₹120 पेमेंट अप्रूवल (Pending Members)</div>
           <div class="card-body">
             {% for m in pending_members %}
             <div class="border rounded p-3 mb-2 bg-light d-flex justify-content-between align-items-center flex-wrap gap-3">
               <div class="d-flex gap-3 align-items-center">
                 <img src="{{ m.photo.url }}" width="60" height="60" class="rounded" style="object-fit:cover;">
                 <div>
-                  <h6 class="fw-bold mb-0">{{ m.full_name }} <span class="badge bg-info text-dark">सदस्य (₹100)</span></h6>
+                  <h6 class="fw-bold mb-0">{{ m.full_name }} <span class="badge bg-info text-dark">सदस्य (₹120)</span></h6>
                   <div class="small">मोबाइल: <strong>{{ m.mobile }}</strong> | क्षेत्र: {{ m.village }}, {{ m.tehsil }} ({{ m.district }})</div>
                   {% if m.payment_screenshot %}
                     <a href="{{ m.payment_screenshot.url }}" target="_blank" class="btn btn-sm btn-outline-primary mt-1">🧾 पेमेंट स्क्रीनशॉट देखें</a>
@@ -379,42 +388,40 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-  document.getElementById('inlineImgInput')?.addEventListener('change', async function () {
-    const file = this.files[0];
-    if (!file) return;
+  <script>
+    document.getElementById('inlineImgInput')?.addEventListener('change', async function () {
+      const file = this.files[0];
+      if (!file) return;
 
-    const formData = new FormData();
-    formData.append('image', file);
-    formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+      const formData = new FormData();
+      formData.append('image', file);
+      formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
 
-    const res = await fetch("{% url 'upload_inline_image' %}", {
-      method: 'POST',
-      body: formData
+      const res = await fetch("{% url 'upload_inline_image' %}", {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      if (data.url) {
+        const box = document.getElementById('newsContentBox');
+        box.value += `\n[IMG:${data.url}]\n`;
+        alert('फोटो जुड़ गई है! आप इसे खबर में कहीं भी कट-पेस्ट करके रख सकते हैं।');
+      } else {
+        alert('फोटो अपलोड नहीं हो पाई!');
+      }
+      this.value = '';
     });
-    const data = await res.json();
-    if (data.url) {
+
+    function insertPromptTag(type) {
       const box = document.getElementById('newsContentBox');
-      box.value += `\n[IMG:${data.url}]\n`;
-      alert('फोटो जुड़ गई है! आप इसे खबर में कहीं भी कट-पेस्ट करके रख सकते हैं।');
-    } else {
-      alert('फोटो अपलोड नहीं हो पाई!');
+      if (type === 'yt') {
+        const url = prompt('YouTube वीडियो का लिंक पेस्ट करें:');
+        if (url) box.value += `\n${url.trim()}\n`;
+      } else if (type === 'img') {
+        const url = prompt('Image का डायरेक्ट लिंक (URL) पेस्ट करें:');
+        if (url) box.value += `\n[IMG:${url.trim()}]\n`;
+      }
     }
-    this.value = '';
-  });
-
-  function insertPromptTag(type) {
-    const box = document.getElementById('newsContentBox');
-    if (type === 'yt') {
-      const url = prompt('YouTube वीडियो का लिंक पेस्ट करें:');
-      if (url) box.value += `\n${url.trim()}\n`;
-    } else if (type === 'img') {
-      const url = prompt('Image का डायरेक्ट लिंक (URL) पेस्ट करें:');
-      if (url) box.value += `\n[IMG:${url.trim()}]\n`;
-    }
-  }
-</script>
-
-
+  </script>
 </body>
 </html>
