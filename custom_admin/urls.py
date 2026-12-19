@@ -15,5 +15,7 @@ urlpatterns = [
     path('add-video/', views.add_video, name='add_video'),
     path('add-epaper/', views.add_epaper, name='add_epaper'),
     path('save-seo-adsense/', views.save_seo_adsense, name='save_seo_adsense'),
+    path('upload-inline-image/', views.upload_inline_image, name='upload_inline_image'),
+
 
 ]

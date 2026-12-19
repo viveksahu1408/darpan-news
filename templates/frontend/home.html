@@ -83,7 +83,15 @@
             <div class="col-md-6">
               <div class="bg-dark border border-secondary rounded overflow-hidden h-100">
                 <div class="ratio ratio-16x9">
-                  <iframe src="{{ v.get_embed_url }}" allowfullscreen></iframe>
+                  <iframe
+  src="{{ v.get_embed_url }}"
+  title="{{ v.title }}"
+  frameborder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allowfullscreen>
+</iframe>
+
                 </div>
                 <div class="p-2">
                   <p class="fw-semibold small mb-0 text-light">{{ v.title }}</p>
@@ -235,7 +243,7 @@
                 <i class="fa-solid fa-list"></i> सभी सदस्यों की पूरी सूची देखें ({{ total_members_count }}) →
               </a>
               <a href="/team/join/" class="btn btn-outline-primary btn-sm fw-bold">
-                सदस्य (₹100) / पत्रकार बनें →
+                सदस्य (₹120) / पत्रकार बनें →
               </a>
             </div>
           </div>

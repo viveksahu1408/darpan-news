@@ -10,7 +10,7 @@
         <h3 class="fw-bold text-danger mb-1"><i class="fa-solid fa-users-viewfinder"></i> मध्य भारत का आईना — टीम डायरेक्टरी</h3>
         <p class="text-muted small mb-0">हमारे अधिकृत पत्रकार एवं सक्रिय सदस्यों की सत्यापित सूची</p>
       </div>
-      <div class="d-flex gap-2">
+      <div class="d-flex flex-wrap align-items-center gap-2">
         <a href="?role=all" class="btn btn-sm {% if role_filter == 'all' %}btn-dark{% else %}btn-outline-dark{% endif %} fw-bold">
           सभी ({{ total_reporters|add:total_members }})
         </a>
@@ -19,6 +19,10 @@
         </a>
         <a href="?role=member" class="btn btn-sm {% if role_filter == 'member' %}btn-primary{% else %}btn-outline-primary{% endif %} fw-bold">
           सदस्य ({{ total_members }})
+        </a>
+        <!-- नया जॉइन बटन -->
+        <a href="{% url 'join_team' %}" class="btn btn-sm btn-warning text-dark fw-bold ms-md-2">
+          <i class="fa-solid fa-user-plus"></i> टीम से जुड़ें (Join)
         </a>
       </div>
     </div>
@@ -80,7 +84,10 @@
     {% empty %}
     <div class="col-12">
       <div class="alert alert-warning text-center py-4">
-        इस फ़िल्टर में कोई पत्रकार या सदस्य नहीं मिला। <a href="{% url 'team_directory' %}">सभी देखें</a>
+        <p class="mb-2">इस फ़िल्टर में कोई पत्रकार या सदस्य नहीं मिला। <a href="{% url 'team_directory' %}">सभी देखें</a></p>
+        <a href="{% url 'join_team' %}" class="btn btn-danger btn-sm fw-bold">
+          <i class="fa-solid fa-user-plus"></i> मध्य भारत का आईना से जुड़ें
+        </a>
       </div>
     </div>
     {% endfor %}

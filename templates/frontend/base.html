@@ -58,26 +58,21 @@
   <!-- Top Utility Bar -->
   <div class="top-utility-bar">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <div class="d-flex flex-wrap align-items-center gap-3">
-        <span><i class="fa-regular fa-calendar-days text-warning"></i> <span id="liveHindiDate">आज की ताज़ा खबरें</span></span>
-        <span class="d-none d-md-inline text-secondary">|</span>
-        <span class="d-none d-md-inline"><i class="fa-solid fa-location-dot text-danger"></i> कटनी, मध्य प्रदेश</span>
-        <span class="d-none d-lg-inline text-secondary">|</span>
-        <span class="d-none d-lg-inline text-warning fw-semibold">RNI / PRGI REG. NO.: MPHIN/26/3647</span>
-      </div>
-
-      <div class="d-flex align-items-center gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+        <a href="https://whatsapp.com/channel/0029VbDEjQ07j6fzM34qyI1C" target="_blank" class="btn btn-sm btn-success py-0 px-2 fw-bold" style="font-size: 12px;">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
         <a href="https://www.youtube.com/@madhyabharatkaaina?si=-UaMpLuBjqmiLPj6" target="_blank" class="btn btn-sm btn-danger py-0 px-2 fw-bold" style="font-size: 12px;">
           <i class="fa-brands fa-youtube"></i> YouTube
         </a>
         <a href="https://www.facebook.com/mbkaaina?rdid=UvOR93teHt3MTK0i&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AJjKEKvuL#" target="_blank" class="btn btn-sm btn-primary py-0 px-2 fw-bold" style="font-size: 12px;">
           <i class="fa-brands fa-facebook"></i> Facebook
         </a>
-        <a href="/team/my-card/" class="btn btn-sm btn-outline-light py-0 px-2" style="font-size: 12px;">
+        <!-- <a href="/team/my-card/" class="btn btn-sm btn-outline-light py-0 px-2" style="font-size: 12px;">
           <i class="fa-solid fa-id-card"></i> ID कार्ड
-        </a>
-        <a href="/admin-panel/" class="btn btn-sm btn-warning text-dark py-0 px-2 fw-bold" style="font-size: 12px;">
-          <i class="fa-solid fa-user-shield"></i> Admin
+        </a> -->
+        <a href="{% url 'join_member' %}" class="btn btn-sm btn-warning text-dark py-0 px-2 fw-bold" style="font-size: 12px;">
+          <i class="fa-solid fa-user-plus"></i> सदस्य बनें
         </a>
       </div>
     </div>
@@ -171,11 +166,15 @@
             <div><strong class="text-warning">RNI / PRGI पंजीयन संख्या:</strong> MPHIN/26/3647</div>
             <div><strong class="text-warning">प्रकाशन:</strong> साप्ताहिक समाचार पत्र एवं डिजिटल पोर्टल</div>
           </div>
-          <div class="d-flex gap-2">
+                    <div class="d-flex flex-wrap gap-2">
+            <a href="https://whatsapp.com/channel/0029VbDEjQ07j6fzM34qyI1C" target="_blank" class="social-circle" title="WhatsApp Channel"><i class="fa-brands fa-whatsapp"></i></a>
             <a href="https://www.youtube.com/@madhyabharatkaaina?si=-UaMpLuBjqmiLPj6" target="_blank" class="social-circle" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
             <a href="https://www.facebook.com/mbkaaina?rdid=UvOR93teHt3MTK0i&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AJjKEKvuL#" target="_blank" class="social-circle" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://wa.me/917999395072" target="_blank" class="social-circle" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" class="social-circle" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-circle" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-circle" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
           </div>
+
         </div>
 
         <div class="col-lg-2 col-md-6">

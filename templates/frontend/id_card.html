@@ -5,6 +5,8 @@
 {% block extra_css %}
 <style>
   .id-card-wrapper { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+
+  /* पत्रकार (Reporter) - पहले जैसा वर्टिकल कार्ड */
   .id-box {
     width: 340px; min-height: 510px; background: #fff; border: 2px solid #b91c1c;
     border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
@@ -15,10 +17,124 @@
   .back-rules { list-style: none; padding: 0; margin: 14px 0; text-align: left; font-size: 12.5px; color: #1e293b; }
   .back-rules li { margin-bottom: 8px; padding-left: 16px; position: relative; line-height: 1.4; }
   .back-rules li::before { content: "●"; color: #dc2626; position: absolute; left: 0; font-size: 10px; top: 2px; }
+
+  /* ==================== सदस्य कार्ड (Rich PVC / Aadhaar Horizontal Design) ==================== */
+  .member-card {
+    width: 490px; height: 308px;
+    border: 2px solid #1e3a8a; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.16);
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative;
+    background: linear-gradient(135deg, #fffdf5 0%, #ffffff 48%, #e8f1fb 100%);
+  }
+
+  /* Front Header */
+  .mc-header {
+    display: flex; align-items: stretch; justify-content: space-between;
+    padding: 0; position: relative;
+  }
+  .mc-brand-left {
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px 4px 12px;
+  }
+  .mc-logo {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 2px solid #b91c1c; background: #fff; object-fit: cover;
+  }
+  .mc-ribbon-right {
+    background: linear-gradient(135deg, #7f1d1d, #b91c1c);
+    color: #fde047; padding: 6px 14px;
+    border-bottom-left-radius: 26px;
+    display: flex; flex-direction: column; justify-content: center; text-align: center;
+    min-width: 155px; box-shadow: -2px 2px 6px rgba(0,0,0,0.18);
+  }
+
+  /* Front Body */
+  .mc-body {
+    display: flex; align-items: center; gap: 10px; padding: 4px 12px; flex: 1;
+  }
+  .mc-photo {
+    width: 82px; height: 98px; object-fit: cover;
+    border: 2.5px solid #b91c1c; border-radius: 8px; background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12); flex-shrink: 0;
+  }
+  .mc-details {
+    flex: 1; font-size: 11px; line-height: 1.48; color: #0f172a;
+  }
+  .mc-details .mc-name {
+    font-size: 14.5px; font-weight: 800; color: #991b1b; margin-bottom: 1px;
+  }
+  .mc-qr-box {
+    text-align: center; flex-shrink: 0; padding: 3px;
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 6px;
+  }
+
+  /* Card Number & Validity Strip */
+  .mc-mid-strip {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 12px; background: rgba(255,255,255,0.85);
+    border-top: 1px solid #e2e8f0;
+  }
+  .mc-id-badge {
+    background: linear-gradient(90deg, #7f1d1d, #991b1b);
+    color: #fff; font-weight: 800; font-size: 11.5px;
+    padding: 2px 12px; border-radius: 20px; letter-spacing: 0.4px;
+  }
+
+  /* Bottom Helpline Bar */
+  .mc-footer-bar {
+    display: flex; align-items: stretch; font-size: 11px;
+  }
+  .mc-area-left {
+    background: linear-gradient(90deg, #0b3c7a, #1d4ed8);
+    color: #fff; padding: 5px 12px; flex: 1;
+    line-height: 1.2; font-weight: 700;
+  }
+  .mc-helpline-right {
+    background: linear-gradient(90deg, #facc15, #eab308);
+    color: #0f172a; padding: 5px 12px; font-weight: 900;
+    display: flex; align-items: center; gap: 6px; font-size: 12.5px;
+  }
+
+  /* Back Side Services Grid */
+  .mb-grid {
+    display: grid; grid-template-columns: 1fr 1fr 0.95fr;
+    gap: 5px; padding: 6px 10px; flex: 1; align-items: start;
+  }
+  .mb-service {
+    display: flex; align-items: flex-start; gap: 5px;
+    background: rgba(255,255,255,0.92); border: 1px solid #dbeafe;
+    border-radius: 6px; padding: 4px 5px; font-size: 9px; line-height: 1.22;
+  }
+  .mb-icon {
+    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 10px; margin-top: 1px;
+  }
+  .mb-helpline-box {
+    background: #eff6ff; border: 1.5px solid #1d4ed8;
+    border-radius: 8px; overflow: hidden; font-size: 8.8px; line-height: 1.3;
+  }
+  .mb-helpline-title {
+    background: #0b3c7a; color: #fff; font-weight: 800;
+    text-align: center; padding: 3px; font-size: 9.5px;
+  }
+  .mb-rules-strip {
+    display: flex; align-items: center; gap: 8px;
+    background: #fff; border-top: 1.5px solid #dc2626;
+    padding: 4px 10px; font-size: 8.5px; line-height: 1.28;
+  }
+  .mb-rules-badge {
+    background: #b91c1c; color: #fff; font-weight: 800;
+    padding: 3px 8px; border-radius: 12px; white-space: nowrap; font-size: 9px;
+  }
+
+  .sig-img { max-height: 26px; mix-blend-mode: multiply; display: block; margin-left: auto; }
+
   @media print {
     nav, footer, .top-utility-bar, .official-header, .no-print { display: none !important; }
     body { background: #fff; }
-    .id-box { box-shadow: none; break-inside: avoid; }
+    .id-box, .member-card { box-shadow: none; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .member-card { width: 85.6mm; height: 54mm; border-width: 1px; }
   }
 </style>
 {% endblock %}
@@ -43,8 +159,155 @@
     {% endif %}
   </div>
 
+  {% if member.role == 'member' %}
+  <!-- ==================== सदस्य परिवार सहायता कार्ड (Rich Horizontal Design) ==================== -->
   <div class="id-card-wrapper">
-    <!-- FRONT SIDE (जैसा पहले था) -->
+
+    <!-- MEMBER FRONT SIDE (अग्रभाग) -->
+    <div class="member-card">
+      <div class="mc-header">
+        <div class="mc-brand-left">
+          <img src="{% static 'images/logo.png' %}" class="mc-logo" alt="Logo">
+          <div style="line-height: 1.15;">
+            <div class="fw-bold text-danger" style="font-size: 20px;">मध्य भारत <span class="text-dark">का आईना</span></div>
+            <div class="fw-bold text-primary" style="font-size: 9px;">जनसेवा • जनसमस्या • जनसरोकार • डिजिटल न्यूज़</div>
+          </div>
+        </div>
+        <div class="mc-ribbon-right">
+          <div class="fw-bold" style="font-size: 12.5px; line-height: 1.15;">सदस्य परिवार<br>सहायता कार्ड</div>
+          <div style="font-size: 7.5px; color: #fff;">Member Family Assistance Card</div>
+        </div>
+      </div>
+
+      <div class="mc-body">
+        <img src="{{ member.photo.url }}" class="mc-photo" alt="{{ member.full_name }}">
+        <div class="mc-details">
+          <div class="mc-name">{{ member.full_name }}</div>
+          {% if member.father_name %}<div><strong>पिता/पति:</strong> {{ member.father_name }}</div>{% endif %}
+          <div><strong>पता:</strong> {{ member.village }}, {{ member.tehsil }}</div>
+          <div><strong>जिला/राज्य:</strong> {{ member.district }}, {{ member.state }}</div>
+          <div><strong>सदस्य श्रेणी:</strong> वार्षिक सदस्य (₹120)</div>
+          {% if member.blood_group %}<div><strong>ब्लड ग्रुप:</strong> <span class="text-danger fw-bold">{{ member.blood_group }}</span></div>{% endif %}
+        </div>
+        <div class="text-center">
+          <div class="mc-qr-box">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=60x60&data={{ verify_url|urlencode }}" width="56" height="56" alt="QR">
+          </div>
+          <div style="font-size: 7.5px; font-weight: 700; color: #1e3a8a; margin-top: 2px;">सदस्यता सत्यापन<br>(Scan करें)</div>
+          <img src="{% static 'images/signature.png' %}" class="sig-img mt-1" alt="Sign">
+          <div style="font-size: 7.5px; font-weight: 800; color: #b91c1c;">दिनेश कुमार पांडेय</div>
+        </div>
+      </div>
+
+      <div class="mc-mid-strip">
+        <span class="mc-id-badge">सदस्यता क्रमांक : {{ member.card_number }}</span>
+        <span class="fw-bold text-dark" style="font-size: 9.5px;">
+          वैधता: {{ member.approved_date|date:"d/m/Y" }} से {{ member.valid_until|date:"d/m/Y" }}
+        </span>
+      </div>
+
+      <div class="mc-footer-bar">
+        <div class="mc-area-left">
+          मुख्य कार्यक्षेत्र : कटनी जिला
+          <div style="font-size: 8px; font-weight: 400; color: #e0f2fe;">(ऑनलाइन सदस्यता : कहीं से भी जुड़ सकते हैं)</div>
+        </div>
+        <div class="mc-helpline-right">
+          <span style="font-size: 9px; line-height: 1.1; text-align: right;">सदस्य सहायता<br>हेल्पलाइन <span class="badge bg-danger text-white" style="font-size: 7px;">24×7</span></span>
+          <span><i class="fa-solid fa-phone-volume"></i> 7999395072</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEMBER BACK SIDE (पृष्ठभाग — मुख्य सेवाएं एवं लाभ) -->
+    <div class="member-card">
+      <div class="mc-header" style="border-bottom: 1.5px solid #e2e8f0;">
+        <div class="mc-brand-left" style="padding: 5px 10px;">
+          <img src="{% static 'images/logo.png' %}" width="34" height="34" class="rounded-circle border border-danger bg-white">
+          <div class="fw-bold text-danger" style="font-size: 16px;">मध्य भारत <span class="text-dark">का आईना</span></div>
+        </div>
+        <div class="mc-ribbon-right" style="min-width: 145px; padding: 4px 12px;">
+          <div class="fw-bold" style="font-size: 11px; line-height: 1.15;">सदस्य के लिए<br>मुख्य सेवाएं एवं लाभ</div>
+        </div>
+      </div>
+
+      <div class="mb-grid">
+        <!-- Column 1 (4 मुख्य सहायता लाभ) -->
+        <div class="d-flex flex-column gap-1">
+          <div class="mb-service">
+            <div class="mb-icon bg-primary"><i class="fa-solid fa-hand-holding-heart"></i></div>
+            <div><strong class="text-primary d-block">आकस्मिक सहायता कोष</strong>संकट की स्थिति में नियमानुसार सहयोग</div>
+          </div>
+          <div class="mb-service">
+            <div class="mb-icon bg-danger"><i class="fa-solid fa-people-roof"></i></div>
+            <div><strong class="text-danger d-block">कन्या विवाह सहायता योजना</strong>बेटी के विवाह पर पात्रता अनुसार सहायता</div>
+          </div>
+          <div class="mb-service">
+            <div class="mb-icon" style="background:#dc2626;"><i class="fa-solid fa-droplet"></i></div>
+            <div><strong class="text-danger d-block">रक्त सहायता एवं ब्लड बैंक</strong>ब्लड बैंक/रक्तदाताओं से समन्वय</div>
+          </div>
+          <div class="mb-service">
+            <div class="mb-icon bg-dark"><i class="fa-solid fa-headset"></i></div>
+            <div><strong class="text-dark d-block">डिजिटल सेवा कॉल सेंटर</strong>जनसेवाओं व योजनाओं में मार्गदर्शन</div>
+          </div>
+        </div>
+
+        <!-- Column 2 (4 न्यूज़ एवं सम्मान लाभ) -->
+        <div class="d-flex flex-column gap-1">
+          <div class="mb-service">
+            <div class="mb-icon" style="background:#0284c7;"><i class="fa-solid fa-newspaper"></i></div>
+            <div><strong class="text-primary d-block">डिजिटल न्यूज़ सेवा</strong>जिले, प्रदेश और देश की विश्वसनीय खबरें</div>
+          </div>
+          <div class="mb-service">
+            <div class="mb-icon" style="background:#ea580c;"><i class="fa-solid fa-bullhorn"></i></div>
+            <div><strong class="text-danger d-block">अपने गाँव-शहर की आवाज़</strong>जनसमस्याओं को मंच पर उठाने का अवसर</div>
+          </div>
+          <div class="mb-service">
+            <div class="mb-icon bg-success"><i class="fa-solid fa-hands-helping"></i></div>
+            <div><strong class="text-success d-block">समाज सेवा में सहभागिता</strong>सामाजिक अभियानों में जुड़ने का अवसर</div>
+          </div>
+          <div class="mb-service">
+            <div class="mb-icon" style="background:#1e3a8a;"><i class="fa-solid fa-id-card"></i></div>
+            <div><strong class="text-dark d-block">सदस्य सम्मान एवं पहचान</strong>डिजिटल कार्ड, प्रमाण पत्र व सम्मान</div>
+          </div>
+        </div>
+
+        <!-- Column 3 (महत्वपूर्ण संपर्क) -->
+        <div class="mb-helpline-box">
+          <div class="mb-helpline-title"><i class="fa-solid fa-phone"></i> महत्वपूर्ण संपर्क</div>
+          <div class="p-2 d-flex flex-column gap-1">
+            <div><strong class="text-primary">सदस्य सहायता हेल्पलाइन:</strong><br><strong class="text-dark">7999395072</strong> <span class="badge bg-danger" style="font-size:6.5px;">24×7</span></div>
+            <div class="border-top pt-1"><strong class="text-danger">रक्त सहायता हेल्पलाइन:</strong><br><strong>7999395072</strong></div>
+            <div class="border-top pt-1"><strong style="color:#b45309;">कन्या विवाह हेल्पलाइन:</strong><br><strong>7999395072</strong></div>
+            <div class="border-top pt-1"><strong class="text-dark">डिजिटल सेवा हेल्पलाइन:</strong><br><strong>7999395072</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-rules-strip">
+        <span class="mb-rules-badge">महत्वपूर्ण निर्देश</span>
+        <div class="text-dark fw-semibold">
+          • यह कार्ड केवल पंजीकृत सदस्य के लिए मान्य है। • सभी योजनाएं संस्था की नियमावली एवं पात्रता के अधीन हैं। • कार्ड खोने पर तुरंत हेल्पलाइन पर सूचना दें।
+        </div>
+      </div>
+
+      <div class="mc-footer-bar">
+        <div class="mc-area-left" style="background: #0b3c7a; font-size: 9.5px; display: flex; align-items: center; gap: 6px;">
+          <i class="fa-solid fa-location-dot text-warning"></i> कटनी, मध्यप्रदेश
+          <span class="ms-2 text-warning">|</span>
+          <i class="fa-brands fa-youtube text-danger"></i> @madhyabharatkaaina
+        </div>
+        <div class="mc-area-left" style="background: #1d4ed8; text-align: right; font-size: 9.5px;">
+          ऑनलाइन सदस्यता : <strong>www.mbkaaina.com</strong>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  {% else %}
+  <!-- ==================== पत्रकार कार्ड (पहले जैसा वर्टिकल साइज़) ==================== -->
+  <div class="id-card-wrapper">
+    <!-- REPORTER FRONT SIDE -->
     <div class="id-box">
       <div class="id-front-header">
         <div style="font-size: 10px; color: #fde047;">RNI/PRGI REG. NO.: MPHIN/26/3647</div>
@@ -53,9 +316,7 @@
       </div>
 
       <div class="p-3 text-center flex-grow-1">
-        <span class="badge {% if member.role == 'reporter' %}bg-danger{% else %}bg-primary{% endif %} px-3 py-1 mb-2 fs-6">
-          {% if member.role == 'reporter' %}PRESS REPORTER{% else %}ANNUAL MEMBER{% endif %}
-        </span>
+        <span class="badge bg-danger px-3 py-1 mb-2 fs-6">PRESS REPORTER</span>
         <div>
           <img src="{{ member.photo.url }}" width="105" height="115" class="rounded border border-2 border-danger shadow-sm" style="object-fit: cover;">
         </div>
@@ -77,7 +338,7 @@
           <div style="font-size: 9px;" class="text-muted">Scan to Verify</div>
         </div>
         <div class="text-end">
-          <img src="{% static 'images/signature.png' %}" style="max-height: 40px; mix-blend-mode: multiply;" alt="Signature">
+          <img src="{% static 'images/signature.png' %}" style="max-height: 36px; mix-blend-mode: multiply;" alt="Signature">
           <div class="fw-bold text-danger small">दिनेश कुमार पांडेय</div>
           <div style="font-size: 10px;" class="text-dark fw-semibold">संपादक — मध्य भारत का आईना</div>
           <div style="font-size: 9px;" class="text-muted">साप्ताहिक समाचार पत्र</div>
@@ -85,7 +346,7 @@
       </div>
     </div>
 
-    <!-- BACK SIDE (क्लाइंट द्वारा भेजी गई इमेज के अनुसार) -->
+    <!-- REPORTER BACK SIDE -->
     <div class="id-box text-center">
       <div class="p-3 flex-grow-1">
         <div class="id-back-header">महत्वपूर्ण निर्देश</div>
@@ -100,7 +361,7 @@
 
         <hr class="border-danger my-2">
         <img src="{% static 'images/logo.png' %}" width="60" height="60" class="rounded-circle border border-danger mb-1">
-        <h5 class="fw-black text-danger fw-bold mb-0">मध्य भारत का आईना</h5>
+        <h5 class="fw-bold text-danger mb-0">मध्य भारत का आईना</h5>
         <span class="badge bg-primary" style="font-size: 10px;">जनता की आवाज़ - सच के साथ</span>
         <div class="small fw-bold text-dark mt-1">साप्ताहिक समाचार पत्र</div>
       </div>
@@ -120,5 +381,6 @@
       </div>
     </div>
   </div>
+  {% endif %}
 </div>
 {% endblock %}

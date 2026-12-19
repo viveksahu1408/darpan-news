@@ -6,7 +6,8 @@ from django.utils import timezone
 from datetime import timedelta
 from news.models import Category, NewsArticle, VideoNews, EPaper, Advertisement, SiteVisit, SiteSettings
 from team.models import TeamMember
-
+from django.http import JsonResponse
+from news.models import NewsMediaImage
 
 def admin_login(request):
     if request.user.is_authenticated and request.user.is_staff:
@@ -209,3 +210,10 @@ def save_seo_adsense(request):
         cfg.save()
         messages.success(request, 'SEO और Google AdSense सेटिंग्स सेव हो गई हैं!')
     return redirect('custom_dashboard')
+
+@login_required(login_url='/admin-panel/login/')
+def upload_inline_image(request):
+    if request.method == 'POST' and request.FILES.get('image'):
+        img_obj = NewsMediaImage.objects.create(image=request.FILES['image'])
+        return JsonResponse({'url': img_obj.image.url})
+    return JsonResponse({'error': 'No image uploaded'}, status=400)

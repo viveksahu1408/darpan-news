@@ -5,29 +5,108 @@
 {% block extra_css %}
 <style>
   .cert-page {
-    max-width: 900px; margin: 0 auto; background: #fffdf7;
-    border: 8px double #b45309; padding: 36px; border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.12); position: relative;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 36px 40px;
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at top right, #fef3c7 0%, #fffdf7 38%, #ffffff 70%, #fef9e7 100%);
+    border: 8px double #b45309;
+    box-shadow: 0 12px 35px rgba(127, 29, 29, 0.16);
+  }
+  .cert-page::before,
+  .cert-page::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 60%, #d97706 100%);
+    opacity: 0.92;
+    z-index: 0;
+  }
+  .cert-page::before {
+    top: -70px;
+    left: -70px;
+    transform: rotate(45deg);
+  }
+  .cert-page::after {
+    bottom: -70px;
+    right: -70px;
+    transform: rotate(45deg);
+  }
+  .cert-inner {
+    position: relative;
+    z-index: 1;
+    border: 2px solid #d97706;
+    border-radius: 10px;
+    padding: 24px 28px;
+    background: rgba(255, 253, 247, 0.88);
   }
   .cert-ribbon {
-    background: linear-gradient(135deg, #7f1d1d, #b91c1c);
-    color: #fff; font-weight: 800; padding: 8px 34px; border-radius: 30px;
-    display: inline-block; font-size: 22px; margin: 12px 0;
+    background: linear-gradient(90deg, #7f1d1d, #b91c1c, #7f1d1d);
+    color: #fff;
+    font-weight: 800;
+    padding: 9px 40px;
+    border-radius: 30px;
+    display: inline-block;
+    font-size: 23px;
+    border: 2px solid #f59e0b;
+    box-shadow: 0 4px 12px rgba(127, 29, 29, 0.25);
+    margin: 10px 0;
+  }
+  .cert-medal {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fde047 0%, #f59e0b 65%, #b45309 100%);
+    border: 3px solid #7f1d1d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #7f1d1d;
+    font-weight: 900;
+    line-height: 1.1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
   }
   .cert-name-box {
-    border-bottom: 2px dashed #b45309; display: inline-block;
-    min-width: 340px; padding: 4px 16px; font-size: 26px; font-weight: 800; color: #7f1d1d;
+    border: 2px solid #d97706;
+    background: linear-gradient(90deg, #fffbeb, #ffffff, #fffbeb);
+    border-radius: 30px;
+    display: inline-block;
+    min-width: 360px;
+    padding: 8px 28px;
+    font-size: 27px;
+    font-weight: 800;
+    color: #7f1d1d;
+    box-shadow: inset 0 1px 4px rgba(180, 83, 9, 0.15);
+  }
+  .cert-thanks-bar {
+    background: linear-gradient(90deg, #7f1d1d, #b91c1c, #7f1d1d);
+    color: #fde047;
+    font-weight: 800;
+    padding: 10px 30px;
+    border-radius: 30px;
+    border: 1.5px solid #f59e0b;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
   }
   .cert-seal {
-    color: #1e40af; text-align: center; line-height: 1.25;
-    border: 1.5px solid #1e40af; border-radius: 8px; padding: 6px 14px;
-    display: inline-block; background: rgba(30,64,175,0.03);
+    color: #1e40af;
+    text-align: center;
+    line-height: 1.25;
+    border: 1.5px solid #1e40af;
+    border-radius: 8px;
+    padding: 6px 14px;
+    display: inline-block;
+    background: rgba(30,64,175,0.04);
   }
   .sig-img { max-height: 55px; mix-blend-mode: multiply; }
   @media print {
     nav, footer, .top-utility-bar, .official-header, .no-print { display: none !important; }
     body { background: #fff; }
-    .cert-page { box-shadow: none; max-width: 100%; border-width: 6px; }
+    .cert-page { box-shadow: none; max-width: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
 {% endblock %}
@@ -44,55 +123,75 @@
   </div>
 
   <div class="cert-page text-center">
-    <div class="small fw-bold text-dark">जनहित • जनसमस्या • जनस्वर | RNI/PRGI: MPHIN/26/3647</div>
-    <div class="d-flex justify-content-center align-items-center gap-3 mt-2">
-      <img src="{% static 'images/logo.png' %}" width="68" height="68" class="rounded-circle border border-danger">
-      <div class="text-start">
-        <h1 class="fw-bold text-danger mb-0" style="font-size: 38px;">मध्य भारत का आईना</h1>
-        <span class="badge bg-primary">साप्ताहिक समाचार पत्र एवं डिजिटल न्यूज़ पोर्टल</span>
-      </div>
-    </div>
-
-    <div><span class="cert-ribbon">सदस्य प्रमाण पत्र</span></div>
-    <div class="badge bg-warning text-dark fs-6 mb-3">₹120 वार्षिक सदस्यता योजना</div>
-
-    <p class="fs-5 text-dark mb-1">यह प्रमाणित किया जाता है कि</p>
-    <div class="my-2">
-      <span class="cert-name-box">{{ member.full_name }}</span>
-    </div>
-    <div class="small text-muted mb-3">
-      ({{ member.village }}, {{ member.tehsil }}, जिला: {{ member.district }}, {{ member.state }} • कार्ड नं.: <strong>{{ member.card_number }}</strong>)
-    </div>
-
-    <p class="fs-5 lh-lg text-dark mx-auto" style="max-width: 720px;">
-      <strong>मध्य भारत का आईना</strong> के वार्षिक सदस्य (अवधि: 1 वर्ष) के रूप में हमारे मीडिया परिवार से जुड़े हैं। आपने स्वतंत्र, निष्पक्ष और जनहितकारी पत्रकारिता को सहयोग प्रदान कर समाज की सकारात्मक आवाज़ को मजबूत करने में महत्वपूर्ण योगदान दिया है।
-    </p>
-
-    <div class="bg-danger text-white fw-bold py-2 px-4 rounded-pill d-inline-block my-3">
-      हम आपके सहयोग, विश्वास और समर्थन के लिए हार्दिक आभार व्यक्त करते हैं।
-    </div>
-
-    <div class="row align-items-end mt-4 pt-3 border-top">
-      <div class="col-md-5 text-start">
-        <div class="small fw-bold text-dark">
-          सदस्यता अवधि: <u>{{ member.approved_date|date:"d/m/Y" }}</u> से <u>{{ member.valid_until|date:"d/m/Y" }}</u> तक
+    <div class="cert-inner">
+      <div class="row align-items-center">
+        <div class="col-md-2 d-none d-md-flex justify-content-start">
+          <div class="cert-medal">
+            <span style="font-size: 11px;">वार्षिक</span>
+            <span style="font-size: 12px;">सदस्यता</span>
+            <span style="font-size: 11px;">योजना</span>
+          </div>
         </div>
-        <div class="small text-muted mt-1">वेबसाइट: www.mbkaaina.com • संपर्क: 7999395072</div>
-      </div>
 
-      <div class="col-md-3 text-center">
-        <!-- Exact Seal Text as provided in image -->
-        <div class="cert-seal">
-          <div class="fw-bold" style="font-size: 14px;">संपादक</div>
-          <div class="fw-bold" style="font-size: 13px;">मध्य भारत का आईना</div>
-          <div style="font-size: 11px;">साप्ताहिक समाचार पत्र</div>
+        <div class="col-md-8">
+          <div class="small fw-bold text-dark">जनहित • जनसमस्या • जनस्वर | RNI/PRGI: MPHIN/26/3647</div>
+          <div class="d-flex justify-content-center align-items-center gap-3 mt-2">
+            <img src="{% static 'images/logo.png' %}" width="66" height="66" class="rounded-circle border border-2 border-danger bg-white">
+            <div class="text-start">
+              <h1 class="fw-bold text-danger mb-0" style="font-size: 38px;">मध्य भारत का आईना</h1>
+              <span class="badge bg-primary px-3">साप्ताहिक समाचार पत्र एवं डिजिटल न्यूज़ पोर्टल</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2 d-none d-md-flex justify-content-end">
+          <div class="cert-medal">
+            <span style="font-size: 19px;">₹120</span>
+            <span style="font-size: 10px;">वार्षिक</span>
+            <span style="font-size: 10px;">सदस्यता</span>
+          </div>
         </div>
       </div>
 
-      <div class="col-md-4 text-end">
-        <img src="{% static 'images/signature.png' %}" alt="Signature" class="sig-img mb-1">
-        <div class="fw-bold text-danger">दिनेश कुमार पांडेय</div>
-        <div class="small fw-bold text-dark">संपादक — मध्य भारत का आईना</div>
+      <div class="mt-2"><span class="cert-ribbon">सदस्य प्रमाण पत्र</span></div>
+
+      <p class="fs-5 text-dark fw-semibold mb-2">यह प्रमाणित किया जाता है कि</p>
+      <div class="my-2">
+        <span class="cert-name-box">{{ member.full_name }}</span>
+      </div>
+      <div class="small text-muted mb-3">
+        ({{ member.village }}, {{ member.tehsil }}, जिला: {{ member.district }}, {{ member.state }} • कार्ड नं.: <strong>{{ member.card_number }}</strong>)
+      </div>
+
+      <p class="fs-5 lh-lg text-dark mx-auto" style="max-width: 720px;">
+        <strong>मध्य भारत का आईना</strong> के वार्षिक सदस्य (अवधि: 1 वर्ष) के रूप में हमारे मीडिया परिवार से जुड़े हैं। आपने स्वतंत्र, निष्पक्ष और जनहितकारी पत्रकारिता को सहयोग प्रदान कर समाज की सकारात्मक आवाज़ को मजबूत करने में महत्वपूर्ण योगदान दिया है।
+      </p>
+
+      <div class="cert-thanks-bar my-3">
+        हम आपके सहयोग, विश्वास और समर्थन के लिए हार्दिक आभार व्यक्त करते हैं।
+      </div>
+
+      <div class="row align-items-end mt-4 pt-3 border-top border-warning">
+        <div class="col-md-5 text-start">
+          <div class="small fw-bold text-dark bg-white px-3 py-1 rounded border border-warning d-inline-block">
+            सदस्यता अवधि: <u>{{ member.approved_date|date:"d/m/Y" }}</u> से <u>{{ member.valid_until|date:"d/m/Y" }}</u> तक
+          </div>
+          <div class="small text-muted mt-1">वेबसाइट: www.mbkaaina.com • संपर्क: 7999395072</div>
+        </div>
+
+        <div class="col-md-3 text-center">
+          <div class="cert-seal">
+            <div class="fw-bold" style="font-size: 14px;">संपादक</div>
+            <div class="fw-bold" style="font-size: 13px;">मध्य भारत का आईना</div>
+            <div style="font-size: 11px;">साप्ताहिक समाचार पत्र</div>
+          </div>
+        </div>
+
+        <div class="col-md-4 text-end">
+          <img src="{% static 'images/signature.png' %}" alt="Signature" class="sig-img mb-1">
+          <div class="fw-bold text-danger">दिनेश कुमार पांडेय</div>
+          <div class="small fw-bold text-dark">संपादक — मध्य भारत का आईना</div>
+        </div>
       </div>
     </div>
   </div>

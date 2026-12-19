@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.text import slugify
+import re
 
 
 class Category(models.Model):
@@ -50,21 +51,20 @@ class VideoNews(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def get_embed_url(self):
-        # Normal YouTube URL ya Shorts URL ko embed link me badalne ke liye
-        url = self.youtube_url
-        if 'watch?v=' in url:
-            video_id = url.split('watch?v=')[1].split('&')[0]
-            return f"https://www.youtube.com/embed/{video_id}"
-        elif 'youtu.be/' in url:
-            video_id = url.split('youtu.be/')[1].split('?')[0]
-            return f"https://www.youtube.com/embed/{video_id}"
-        elif 'shorts/' in url:
-            video_id = url.split('shorts/')[1].split('?')[0]
-            return f"https://www.youtube.com/embed/{video_id}"
+        url = (self.youtube_url or "").strip()
+        # watch?v=, youtu.be/, embed/, shorts/, live/ sabhi links se 11-character ID nikalega
+        match = re.search(r'(?:v=|youtu\.be/|embed/|shorts/|live/)([A-Za-z0-9_-]{11})', url)
+        if match:
+            return f"https://www.youtube.com/embed/{match.group(1)}"
         return url
 
     def __str__(self):
         return self.title
+
+class NewsMediaImage(models.Model):
+    image = models.ImageField(upload_to='news_inline_images/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
 
 
 class EPaper(models.Model):
