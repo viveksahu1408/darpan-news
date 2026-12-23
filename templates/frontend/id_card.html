@@ -325,10 +325,13 @@
 
         <table class="table table-sm table-borderless text-start small mb-0">
           <tr><td class="text-muted fw-bold">आईडी नं.:</td><td class="fw-bold">{{ member.card_number }}</td></tr>
+          {% if member.work_area %}
+          <tr><td class="text-muted fw-bold">कार्यक्षेत्र:</td><td class="fw-bold text-primary">{{ member.work_area }}</td></tr>
+          {% endif %}
           <tr><td class="text-muted fw-bold">क्षेत्र:</td><td>{{ member.village }}, {{ member.tehsil }}</td></tr>
           <tr><td class="text-muted fw-bold">जिला / राज्य:</td><td>{{ member.district }}, {{ member.state }}</td></tr>
           {% if member.blood_group %}<tr><td class="text-muted fw-bold">ब्लड ग्रुप:</td><td class="text-danger fw-bold">{{ member.blood_group }}</td></tr>{% endif %}
-          <tr><td class="text-muted fw-bold">जारी दिनांक:</td><td>{{ member.approved_date|date:"d/m/Y" }} से {{ member.valid_until|date:"d/m/Y" }}</td></tr>
+          <tr><td class="text-muted fw-bold">जारी दिनांक:</td><td>{{ member.display_issue_date|date:"d/m/Y" }} से {{ member.display_valid_until|date:"d/m/Y" }}</td></tr>
         </table>
       </div>
 

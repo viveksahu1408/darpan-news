@@ -22,10 +22,9 @@ def home(request):
     _track_visit(request)
 
     categories = Category.objects.all().order_by('order', 'id')
-    breaking_news = NewsArticle.objects.filter(is_breaking=True).order_by('-created_at')[:8]
-    
-    # Top 6 Latest News (Upar ke main section ke liye)
-    top_latest_news = NewsArticle.objects.all().order_by('-created_at')[:6]
+    breaking_news = NewsArticle.objects.filter(is_breaking=True).order_by('-created_at')[:6]
+    # Ab pinned khabrein hamesha sabse upar aayengi!
+    latest_news = NewsArticle.objects.all().order_by('-is_pinned', '-created_at')[:12]
     
     # Har Category ki 4-4 latest khabrein (Category-wise blocks ke liye)
     category_sections = []
@@ -57,7 +56,6 @@ def home(request):
         reporters_list = reporters_qs[:5]
         members_list = members_qs[:5]
 
-
     # Visitor Stats
     today = timezone.localdate()
     stats = {
@@ -69,7 +67,7 @@ def home(request):
 
     context = {
         'breaking_news': breaking_news,
-        'latest_news': top_latest_news,
+        'latest_news': latest_news,  # Yahan fix kiya hai
         'category_sections': category_sections,
         'videos': videos,
         'latest_epaper': latest_epaper,
@@ -81,7 +79,6 @@ def home(request):
         'stats': stats,
     }
     return render(request, 'frontend/home.html', context)
-
 
 
 def category_news(request, slug):

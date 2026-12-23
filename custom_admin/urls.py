@@ -16,6 +16,8 @@ urlpatterns = [
     path('add-epaper/', views.add_epaper, name='add_epaper'),
     path('save-seo-adsense/', views.save_seo_adsense, name='save_seo_adsense'),
     path('upload-inline-image/', views.upload_inline_image, name='upload_inline_image'),
-
+    path('news/<int:news_id>/toggle-pin/', views.toggle_pin_news, name='toggle_pin_news'),
+    path('designation/add/', views.add_designation, name='add_designation'),
+    path('designation/<int:des_id>/delete/', views.delete_designation, name='delete_designation'),
 
 ]

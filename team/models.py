@@ -4,6 +4,17 @@ from datetime import timedelta
 import uuid
 
 
+class ReporterDesignation(models.Model):
+    name_hi = models.CharField(max_length=120, verbose_name="पदनाम (हिंदी)")
+    name_en = models.CharField(max_length=120, verbose_name="Designation (English)")
+    order = models.PositiveIntegerField(default=0, help_text="क्रम संख्या")
+
+    class Meta:
+        ordering = ['order', 'id']
+
+    def __str__(self):
+        return f"{self.name_hi} ({self.name_en})"
+
 class TeamMember(models.Model):
     ROLE_CHOICES = [
         ('member', 'Sadasya (Member)'),
@@ -36,6 +47,7 @@ class TeamMember(models.Model):
     district = models.CharField(max_length=100, default='कटनी')
     state = models.CharField(max_length=100, default='मध्य प्रदेश')
     full_address = models.TextField()
+    work_area = models.CharField(max_length=150, blank=True, verbose_name="कार्यक्षेत्र")
 
     # ID Card & Official Letters Details
     designation = models.CharField(max_length=100, default='वार्षिक सदस्य')

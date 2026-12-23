@@ -12,7 +12,10 @@ SECRET_KEY = 'django-insecure-s^5+e%%$vof(a7yy!o5^uw(%ne%g93okyxo_5&+_$p)&=xfo-+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+
+ALLOWED_HOSTS = ['mbkaaina.com', 'www.mbkaaina.com', '72.60.233.98', '127.0.0.1']
+CSRF_TRUSTED_ORIGINS = ['https://mbkaaina.com', 'https://www.mbkaaina.com']
+
 
 
 # Application definition
@@ -115,3 +118,4 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
+# PrinceMart#2025Mart#2025PrinceMart#2025

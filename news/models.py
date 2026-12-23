@@ -34,6 +34,7 @@ class NewsArticle(models.Model):
     news_source = models.CharField(max_length=200, default='संवाददाता / ब्यूरो रिपोर्ट', help_text='खबर का मूल स्रोत')
     is_fact_checked = models.BooleanField(default=True, help_text='तथ्य-जांच सत्यापित (Fact-Checked)')
     correction_note = models.TextField(blank=True, help_text='यदि खबर में कोई सुधार/स्पष्टीकरण हो तो यहाँ लिखें')
+    is_pinned = models.BooleanField(default=False, help_text="मुख्य खबर को सबसे ऊपर पिन करें")
 
     def save(self, *args, **kwargs):
         if not self.slug:

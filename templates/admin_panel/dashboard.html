@@ -111,7 +111,7 @@
                   <input type="text" name="summary" class="form-control" placeholder="2 लाइन में खबर का सार...">
                 </div>
 
-                <!-- Inline Media Buttons + Restored Full News Content Box -->
+                <!-- Inline Media Buttons + Full News Content Box -->
                 <div class="col-12">
                   <div class="d-flex flex-wrap gap-2 mb-2">
                     <label class="btn btn-sm btn-outline-primary fw-bold mb-0">
@@ -155,10 +155,14 @@
               <div>
                 <span class="badge bg-secondary">{{ n.category.name }}</span>
                 {% if n.is_breaking %}<span class="badge bg-danger">BREAKING</span>{% endif %}
+                {% if n.is_pinned %}<span class="badge bg-success">📌 PINNED</span>{% endif %}
                 <strong class="ms-1">{{ n.title }}</strong>
                 <div class="small text-muted">{{ n.location }} • {{ n.views_count }} views • {{ n.created_at|date:"d M, h:i A" }}</div>
               </div>
               <div class="d-flex gap-1">
+                <a href="{% url 'toggle_pin_news' n.id %}" class="btn btn-sm {% if n.is_pinned %}btn-success{% else %}btn-outline-primary{% endif %}">
+                  {% if n.is_pinned %}📌 Unpin{% else %}Pin करें{% endif %}
+                </a>
                 <a href="{% url 'toggle_breaking' n.id %}" class="btn btn-sm btn-outline-warning">Breaking On/Off</a>
                 <a href="{% url 'delete_news' n.id %}" onclick="return confirm('खबर डिलीट करें?')" class="btn btn-sm btn-outline-danger">Delete</a>
               </div>
@@ -168,7 +172,7 @@
         </div>
       </div>
 
-      <!-- TAB 2: REPORTER & MEMBER APPROVAL & TEAM LIST -->
+      <!-- TAB 2: REPORTER & MEMBER APPROVAL, TEAM LIST & DESIGNATIONS -->
       <div class="tab-pane fade" id="tabTeam">
         <!-- 1. Pending Members Approval -->
         <div class="card shadow-sm mb-4">
@@ -223,7 +227,7 @@
         </div>
 
         <!-- 3. Active Team & Members List -->
-        <div class="card shadow-sm">
+        <div class="card shadow-sm mb-4">
           <div class="card-header bg-dark text-white fw-bold">सक्रिय टीम व सदस्य ({{ stats.total_team }})</div>
           <div class="list-group list-group-flush">
             {% for m in approved_team %}
@@ -236,6 +240,33 @@
               <a href="/team/card/{{ m.card_number }}/" target="_blank" class="btn btn-sm btn-outline-dark">ID Card देखें</a>
             </div>
             {% endfor %}
+          </div>
+        </div>
+
+        <!-- 4. पत्रकार पदनाम (Designations) मैनेज करें -->
+        <div class="card shadow-sm">
+          <div class="card-header bg-dark text-white fw-bold">पत्रकार पदनाम (Designations) जोड़ें / हटाएं</div>
+          <div class="card-body">
+            <form method="post" action="{% url 'add_designation' %}" class="row g-2 mb-3">
+              {% csrf_token %}
+              <div class="col-md-5">
+                <input type="text" name="name_hi" class="form-control form-control-sm" placeholder="हिंदी नाम (जैसे: विशेष संवाददाता)" required>
+              </div>
+              <div class="col-md-5">
+                <input type="text" name="name_en" class="form-control form-control-sm" placeholder="English Name (e.g. Special Correspondent)" required>
+              </div>
+              <div class="col-md-2">
+                <button type="submit" class="btn btn-sm btn-danger w-100 fw-bold">+ जोड़ें</button>
+              </div>
+            </form>
+            <div class="d-flex flex-wrap gap-2">
+              {% for d in designations %}
+                <span class="badge bg-light text-dark border p-2">
+                  {{ d.name_hi }} ({{ d.name_en }})
+                  <a href="{% url 'delete_designation' d.id %}" onclick="return confirm('हटाएं?')" class="text-danger ms-1 text-decoration-none">✖</a>
+                </span>
+              {% endfor %}
+            </div>
           </div>
         </div>
       </div>

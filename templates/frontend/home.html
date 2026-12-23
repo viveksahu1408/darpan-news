@@ -7,13 +7,14 @@
   .news-card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: 0.2s; height: 100%; }
   .news-card:hover { transform: translateY(-3px); }
   .news-card img { width: 100%; height: 190px; object-fit: cover; }
-  .section-heading { border-left: 5px solid #dc2626; padding-left: 10px; font-weight: 800; color: #1f2937; margin-bottom: 16px; }
+  .section-heading { border-left: 5px solid #dc2626; padding-left: 10px; font-weight: 800; color: #1f2937; margin-bottom: 14px; }
   .video-strip { background: #0f172a; border-radius: 12px; padding: 18px; color: #fff; }
+  .join-quick-card { background: linear-gradient(135deg, #1e3a8a 0%, #b91c1c 100%); color: #fff; border-radius: 12px; }
 </style>
 {% endblock %}
 
 {% block content %}
-  <!-- Breaking News Ticker -->
+  <!-- 1. Breaking News Ticker -->
   <div class="container mt-3">
     <div class="breaking-wrap shadow-sm">
       <div class="breaking-label"><i class="fa-solid fa-bolt"></i> ताज़ा ख़बर</div>
@@ -27,19 +28,27 @@
     </div>
   </div>
 
-  <!-- Main Content & Sidebar -->
+  <!-- 2. Main Content & Sidebar (Mobile-Friendly Reordered Layout) -->
   <div class="container my-4">
     <div class="row g-4">
-      <!-- Left 8 Cols: Top News + Top Video Strip + Category Sections -->
+
+      <!-- Left 8 Cols: Pinned News + Mobile Quick Join/E-Paper + Latest News + Categories -->
       <div class="col-lg-8">
-        <!-- 1. Top 6 Latest News -->
-        <h4 class="section-heading">ताज़ा समाचार (Latest News)</h4>
-        <div class="row g-3">
-          {% for news in latest_news %}
+
+        <!-- A. मुख्य पिन की गई खबरें (Top / Pinned News) -->
+        {% if latest_news %}
+        <h4 class="section-heading">मुख्य समाचार (Top News)</h4>
+        <div class="row g-3 mb-3">
+          {% for news in latest_news|slice:":2" %}
           <div class="col-md-6">
-            <div class="news-card d-flex flex-column">
-              <a href="{% url 'news_detail' news.slug %}">
+            <div class="news-card d-flex flex-column {% if news.is_pinned %}border border-2 border-warning{% endif %}">
+              <a href="{% url 'news_detail' news.slug %}" class="position-relative">
                 <img src="{{ news.image.url }}" alt="{{ news.title }}">
+                {% if news.is_pinned %}
+                  <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2 fw-bold">
+                    <i class="fa-solid fa-thumbtack"></i> मुख्य खबर
+                  </span>
+                {% endif %}
               </a>
               <div class="p-3 d-flex flex-column flex-grow-1">
                 <div class="d-flex justify-content-between small text-muted mb-1">
@@ -49,7 +58,7 @@
                 <h6 class="fw-bold mt-1">
                   <a href="{% url 'news_detail' news.slug %}" class="text-dark text-decoration-none">{{ news.title }}</a>
                 </h6>
-                <p class="small text-muted flex-grow-1">{{ news.summary|truncatewords:16 }}</p>
+                <p class="small text-muted flex-grow-1">{{ news.summary|truncatewords:14 }}</p>
                 <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                   <small class="text-muted">{{ news.created_at|date:"d M, h:i A" }}</small>
                   <div class="d-flex gap-1">
@@ -64,14 +73,84 @@
               </div>
             </div>
           </div>
-          {% empty %}
-          <div class="col-12">
-            <div class="alert alert-info">अभी कोई खबर पब्लिश नहीं हुई है। <a href="/admin-panel/">Admin Panel</a> से पहली खबर जोड़ें!</div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-info">अभी कोई खबर पब्लिश नहीं हुई है। <a href="/admin-panel/">Admin Panel</a> से पहली खबर जोड़ें!</div>
+        {% endif %}
+
+        <!-- B. मोबाइल के लिए ऊपर ही: सदस्य / पत्रकार बनें बॉक्स -->
+        <div class="join-quick-card p-3 mb-3 shadow-sm d-lg-none text-center">
+          <h6 class="fw-bold mb-1">🌟 मध्य भारत का आईना परिवार से जुड़ें</h6>
+          <p class="small mb-2 text-light opacity-75">वार्षिक सदस्य बनें (सिर्फ ₹120) या पत्रकार के रूप में आवेदन करें</p>
+          <div class="d-flex justify-content-center gap-2">
+            <a href="{% url 'join_member' %}" class="btn btn-warning text-dark btn-sm fw-bold">
+              <i class="fa-solid fa-user-plus"></i> सदस्य बनें (₹120)
+            </a>
+            <a href="{% url 'join_reporter' %}" class="btn btn-light text-danger btn-sm fw-bold">
+              <i class="fa-solid fa-microphone-lines"></i> पत्रकार बनें
+            </a>
+          </div>
+        </div>
+
+        <!-- C. मोबाइल के लिए ऊपर ही: साप्ताहिक ई-पेपर -->
+        <div class="card shadow-sm mb-4 border-primary d-lg-none">
+          <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center py-2">
+            <span><i class="fa-solid fa-newspaper"></i> साप्ताहिक ई-पेपर</span>
+            <a href="{% url 'epaper_archive' %}" class="badge bg-warning text-dark text-decoration-none">पुराने पेपर देखें</a>
+          </div>
+          <div class="card-body py-2 px-3 d-flex justify-content-between align-items-center">
+            {% if latest_epaper %}
+              <div class="small">
+                <strong class="d-block">{{ latest_epaper.title }}</strong>
+                <span class="text-muted">{{ latest_epaper.publish_date|date:"d F Y" }}</span>
+              </div>
+              <a href="{{ latest_epaper.pdf_file.url }}" target="_blank" class="btn btn-danger btn-sm fw-bold">PDF पढ़ें</a>
+            {% else %}
+              <span class="small text-muted">अभी कोई ई-पेपर उपलब्ध नहीं है।</span>
+              <a href="{% url 'epaper_archive' %}" class="btn btn-outline-primary btn-sm">देखें</a>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- D. बाकी ताज़ा समाचार (Remaining Latest News) -->
+        {% if latest_news|length > 2 %}
+        <h4 class="section-heading mt-3">ताज़ा समाचार (Latest News)</h4>
+        <div class="row g-3">
+          {% for news in latest_news|slice:"2:" %}
+          <div class="col-md-6">
+            <div class="news-card d-flex flex-column">
+              <a href="{% url 'news_detail' news.slug %}">
+                <img src="{{ news.image.url }}" alt="{{ news.title }}">
+              </a>
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between small text-muted mb-1">
+                  <span class="badge bg-danger">{{ news.category.name }}</span>
+                  <span><i class="fa-solid fa-location-dot"></i> {{ news.location }}</span>
+                </div>
+                <h6 class="fw-bold mt-1">
+                  <a href="{% url 'news_detail' news.slug %}" class="text-dark text-decoration-none">{{ news.title }}</a>
+                </h6>
+                <p class="small text-muted flex-grow-1">{{ news.summary|truncatewords:14 }}</p>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                  <small class="text-muted">{{ news.created_at|date:"d M, h:i A" }}</small>
+                  <div class="d-flex gap-1">
+                    <a target="_blank" href="https://api.whatsapp.com/send?text={{ news.title|urlencode }}%20-%20{{ request.build_absolute_uri }}news/{{ news.slug }}/" class="btn btn-sm whatsapp-btn" title="WhatsApp पर भेजें">
+                      <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <button onclick="shareNews('{{ news.title|escapejs }}', '{{ request.build_absolute_uri }}news/{{ news.slug }}/')" class="btn btn-sm btn-outline-secondary" title="अन्य ऐप्स पर शेयर करें">
+                      <i class="fa-solid fa-share-nodes"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
           {% endfor %}
         </div>
+        {% endif %}
 
-        <!-- 2. YouTube Videos Highlight Section (Ab Upar Hi Dikhega, Neeche Nahi Dabega!) -->
+        <!-- E. YouTube Videos Highlight Section -->
         {% if videos %}
         <div class="video-strip my-4 shadow-sm">
           <div class="d-flex justify-content-between align-items-center mb-3">
@@ -84,14 +163,13 @@
               <div class="bg-dark border border-secondary rounded overflow-hidden h-100">
                 <div class="ratio ratio-16x9">
                   <iframe
-  src="{{ v.get_embed_url }}"
-  title="{{ v.title }}"
-  frameborder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerpolicy="strict-origin-when-cross-origin"
-  allowfullscreen>
-</iframe>
-
+                    src="{{ v.get_embed_url }}"
+                    title="{{ v.title }}"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                  </iframe>
                 </div>
                 <div class="p-2">
                   <p class="fw-semibold small mb-0 text-light">{{ v.title }}</p>
@@ -103,7 +181,7 @@
         </div>
         {% endif %}
 
-        <!-- 3. Category-Wise Clean Sections -->
+        <!-- F. Category-Wise Clean Sections (खेल, राजनीति, कटनी आदि) -->
         {% for sec in category_sections %}
         <div class="mt-4 pt-2">
           <div class="d-flex justify-content-between align-items-center mb-3">
@@ -138,8 +216,43 @@
         {% endfor %}
       </div>
 
-      <!-- Right 4 Cols Sidebar -->
+      <!-- Right 4 Cols Sidebar (PC पर दाईं तरफ पूरा दिखेगा) -->
       <div class="col-lg-4">
+        <!-- Quick Join Card (Desktop) -->
+        <div class="join-quick-card p-3 mb-4 shadow-sm d-none d-lg-block text-center">
+          <h6 class="fw-bold mb-1">🌟 मध्य भारत का आईना परिवार से जुड़ें</h6>
+          <p class="small mb-3 text-light opacity-75">वार्षिक सदस्य बनें (₹120) या पत्रकार आवेदन करें</p>
+          <div class="d-grid gap-2">
+            <a href="{% url 'join_member' %}" class="btn btn-warning text-dark btn-sm fw-bold">
+              <i class="fa-solid fa-user-plus"></i> वार्षिक सदस्य बनें (₹120)
+            </a>
+            <a href="{% url 'join_reporter' %}" class="btn btn-light text-danger btn-sm fw-bold">
+              <i class="fa-solid fa-microphone-lines"></i> पत्रकार / संवाददाता बनें
+            </a>
+          </div>
+        </div>
+
+        <!-- E-Paper Quick Box (Desktop) -->
+        <div class="card shadow-sm mb-4 border-primary d-none d-lg-block">
+          <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
+            <span><i class="fa-solid fa-newspaper"></i> साप्ताहिक ई-पेपर</span>
+            <a href="{% url 'epaper_archive' %}" class="badge bg-warning text-dark text-decoration-none">पुराने पेपर देखें</a>
+          </div>
+          <div class="card-body text-center">
+            {% if latest_epaper %}
+              <p class="fw-bold mb-1">{{ latest_epaper.title }}</p>
+              <small class="text-muted d-block mb-3">दिनांक: {{ latest_epaper.publish_date|date:"d F Y" }}</small>
+              <div class="d-grid gap-2">
+                <a href="{{ latest_epaper.pdf_file.url }}" target="_blank" class="btn btn-danger btn-sm fw-bold">ताज़ा ई-पेपर पढ़ें (PDF)</a>
+                <a href="{% url 'epaper_archive' %}" class="btn btn-outline-primary btn-sm">सभी पुराने ई-पेपर व तारीख फ़िल्टर →</a>
+              </div>
+            {% else %}
+              <p class="small text-muted mb-2">अभी कोई ई-पेपर अपलोड नहीं है।</p>
+              <a href="{% url 'epaper_archive' %}" class="btn btn-outline-primary btn-sm">ई-पेपर पेज पर जाएं</a>
+            {% endif %}
+          </div>
+        </div>
+
         <!-- Sliding Ads -->
         <div class="card shadow-sm mb-4">
           <div class="card-header bg-dark text-white fw-bold small">विज्ञापन (Sponsored)</div>
@@ -160,27 +273,6 @@
             <div class="p-4 text-center bg-light border rounded text-muted small">
               यहाँ आपके विज्ञापन पोस्टर स्लाइड होंगे
             </div>
-            {% endif %}
-          </div>
-        </div>
-
-        <!-- E-Paper Quick Box (With Link to All Old E-Papers) -->
-        <div class="card shadow-sm mb-4 border-primary">
-          <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
-            <span><i class="fa-solid fa-newspaper"></i> साप्ताहिक ई-पेपर</span>
-            <a href="{% url 'epaper_archive' %}" class="badge bg-warning text-dark text-decoration-none">पुराने पेपर देखें</a>
-          </div>
-          <div class="card-body text-center">
-            {% if latest_epaper %}
-              <p class="fw-bold mb-1">{{ latest_epaper.title }}</p>
-              <small class="text-muted d-block mb-3">दिनांक: {{ latest_epaper.publish_date|date:"d F Y" }}</small>
-              <div class="d-grid gap-2">
-                <a href="{{ latest_epaper.pdf_file.url }}" target="_blank" class="btn btn-danger btn-sm fw-bold">ताज़ा ई-पेपर पढ़ें (PDF)</a>
-                <a href="{% url 'epaper_archive' %}" class="btn btn-outline-primary btn-sm">सभी पुराने ई-पेपर व तारीख फ़िल्टर →</a>
-              </div>
-            {% else %}
-              <p class="small text-muted mb-2">अभी कोई ई-पेपर अपलोड नहीं है।</p>
-              <a href="{% url 'epaper_archive' %}" class="btn btn-outline-primary btn-sm">ई-पेपर पेज पर जाएं</a>
             {% endif %}
           </div>
         </div>
@@ -218,6 +310,7 @@
             {% endfor %}
           </div>
         </div>
+
         <!-- 2. हमारे सदस्य (Members List - Top 5 + Full Directory Button) -->
         <div class="card shadow-sm mb-4">
           <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
@@ -248,7 +341,6 @@
             </div>
           </div>
         </div>
-
 
         <!-- Visitor Counter Widget -->
         <div class="card shadow-sm">

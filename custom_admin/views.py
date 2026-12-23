@@ -8,6 +8,10 @@ from news.models import Category, NewsArticle, VideoNews, EPaper, Advertisement,
 from team.models import TeamMember
 from django.http import JsonResponse
 from news.models import NewsMediaImage
+from team.models import ReporterDesignation
+
+
+
 
 def admin_login(request):
     if request.user.is_authenticated and request.user.is_staff:
@@ -217,3 +221,30 @@ def upload_inline_image(request):
         img_obj = NewsMediaImage.objects.create(image=request.FILES['image'])
         return JsonResponse({'url': img_obj.image.url})
     return JsonResponse({'error': 'No image uploaded'}, status=400)
+
+
+@login_required(login_url='/admin-panel/login/')
+def toggle_pin_news(request, news_id):
+    article = get_object_or_404(NewsArticle, id=news_id)
+    article.is_pinned = not article.is_pinned
+    article.save()
+    status_msg = "पिन कर दी गई है (सबसे ऊपर दिखेगी)!" if article.is_pinned else "अनपिन कर दी गई है।"
+    messages.success(request, f'खबर "{article.title}" {status_msg}')
+    
+    return redirect('custom_dashboard')
+
+@login_required(login_url='/admin-panel/login/')
+def add_designation(request):
+    if request.method == 'POST':
+        name_hi = request.POST.get('name_hi', '').strip()
+        name_en = request.POST.get('name_en', '').strip()
+        if name_hi and name_en:
+            ReporterDesignation.objects.create(name_hi=name_hi, name_en=name_en)
+            messages.success(request, f'नया पदनाम "{name_hi} ({name_en})" जोड़ दिया गया!')
+    return redirect('admin_dashboard')
+
+@login_required(login_url='/admin-panel/login/')
+def delete_designation(request, des_id):
+    get_object_or_404(ReporterDesignation, id=des_id).delete()
+    messages.success(request, 'पदनाम हटा दिया गया!')
+    return redirect('admin_dashboard')

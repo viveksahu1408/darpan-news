@@ -29,6 +29,19 @@
             <input type="tel" name="mobile" class="form-control" required>
           </div>
           <div class="col-md-6">
+            <label class="form-label fw-bold">पदनाम चुनें (Designation) *</label>
+            <select name="designation" class="form-select" required>
+              <option value="">-- पदनाम चुनें --</option>
+              {% for d in designations %}
+                <option value="{{ d.name_hi }} ({{ d.name_en }})">{{ d.name_hi }} ({{ d.name_en }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">कार्यक्षेत्र (Work Area / ब्लॉक / नगर)</label>
+            <input type="text" name="work_area" class="form-control" placeholder="जैसे: विजयराघवगढ़ ब्लॉक / कटनी नगर">
+          </div>
+          <div class="col-md-6">
             <label class="form-label fw-bold">ब्लड ग्रुप</label>
             <select name="blood_group" class="form-select">
               <option value="">चुनें</option>
