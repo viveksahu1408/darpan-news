@@ -80,6 +80,7 @@ def join_reporter(request):
         TeamMember.objects.create(
             role='reporter',
             status='pending',
+            card_number=None,
             full_name=full_name,
             father_name=father_name,
             mobile=mobile,

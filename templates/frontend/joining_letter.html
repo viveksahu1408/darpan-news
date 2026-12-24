@@ -115,7 +115,7 @@
 
     <p><strong>महोदय/महोदया,</strong></p>
     <p class="lh-lg">
-      हमें यह बताते हुए प्रसन्नता है कि आपके आवेदन एवं आवश्यक औपचारिकताओं की समीक्षा के उपरांत आपको <strong>“मध्य भारत का आईना”</strong> (साप्ताहिक समाचार पत्र एवं डिजिटल न्यूज़ पोर्टल) के साथ बतौर <strong>{{ member.designation }}</strong> (आईडी नं.: <strong>{{ member.card_number }}</strong>) के रूप में जुड़ने हेतु अनुमोदित किया गया है।
+      हमें यह बताते हुए प्रसन्नता है कि आपके आवेदन एवं आवश्यक औपचारिकताओं की समीक्षा के उपरांत आपको <strong>“मध्य भारत का आईना”</strong> (साप्ताहिक समाचार पत्र एवं डिजिटल न्यूज़ पोर्टल) के साथ बतौर <strong>{{ member.designation }}</strong>{% if member.work_area %}, कार्यक्षेत्र: <strong>{{ member.work_area }}</strong>{% endif %} (आईडी नं.: <strong>{{ member.card_number }}</strong>) के रूप में जुड़ने हेतु अनुमोदित किया गया है।
     </p>
 
     <div class="resp-box my-3">

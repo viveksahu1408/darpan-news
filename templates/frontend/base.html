@@ -50,6 +50,27 @@
     .footer-bottom { background: #020617; padding: 14px 0; font-size: 13px; color: #94a3b8; border-top: 1px solid #1e293b; }
     .whatsapp-btn { background: #25D366; color: #fff; border: none; }
     .whatsapp-btn:hover { background: #1ebe57; color: #fff; }
+    
+      body {
+    -webkit-user-select: none; /* Safari/Chrome */
+    -moz-user-select: none;    /* Firefox */
+    -ms-user-select: none;     /* Edge */
+    user-select: none;
+  }
+  img {
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+  /* Search boxes aur form inputs mein typing chalti rahe */
+  input, textarea, select {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+
+  
+  
   </style>
   {% block extra_css %}{% endblock %}
 </head>
@@ -71,7 +92,7 @@
         <!-- <a href="/team/my-card/" class="btn btn-sm btn-outline-light py-0 px-2" style="font-size: 12px;">
           <i class="fa-solid fa-id-card"></i> ID कार्ड
         </a> -->
-        <a href="{% url 'join_member' %}" class="btn btn-sm btn-warning text-dark py-0 px-2 fw-bold" style="font-size: 12px;">
+        <a href="{% url 'join_team' %}" class="btn btn-sm btn-warning text-dark py-0 px-2 fw-bold" style="font-size: 12px;">
           <i class="fa-solid fa-user-plus"></i> सदस्य बनें
         </a>
       </div>
@@ -234,6 +255,29 @@
       if (navigator.share) { navigator.share({ title: title, url: url }); }
       else { navigator.clipboard.writeText(title + " - " + url); alert("खबर का लिंक कॉपी हो गया है!"); }
     }
+
+    
+  // Right click disable
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  // Copy / Cut disable
+  document.addEventListener('copy', e => {
+    e.preventDefault();
+    alert('इस वेबसाइट से कंटेंट कॉपी करना मना है।');
+  });
+  document.addEventListener('cut', e => e.preventDefault());
+
+  // Keyboard shortcuts (Ctrl+C, Ctrl+U, Ctrl+S, Ctrl+P) block
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && ['c', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+    }
+    if (e.key === 'PrintScreen') {
+      navigator.clipboard.writeText('');
+      alert('स्क्रीनशॉट लेना प्रतिबंधित है।');
+    }
+  });
+
   </script>
   {% block extra_js %}{% endblock %}
 </body>

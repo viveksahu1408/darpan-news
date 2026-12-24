@@ -238,7 +238,40 @@
                 <div class="small text-muted">{{ m.village }}, {{ m.tehsil }} | मो.: {{ m.mobile }}</div>
               </div>
               <a href="/team/card/{{ m.card_number }}/" target="_blank" class="btn btn-sm btn-outline-dark">ID Card देखें</a>
+            
+            
+            
             </div>
+
+                        {% for m in approved_team %}
+            <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <strong>{{ m.full_name }}</strong>
+                <span class="badge {% if m.role == 'reporter' %}bg-danger{% else %}bg-primary{% endif %}">{{ m.card_number }}</span>
+                <div class="small text-muted">{{ m.village }}, {{ m.tehsil }} | मो.: {{ m.mobile }}</div>
+              </div>
+              <div class="d-flex flex-wrap gap-1">
+                <a href="/team/card/{{ m.card_number }}/" target="_blank" class="btn btn-sm btn-outline-dark">
+                  ID Card देखें
+                </a>
+
+                {% if m.role == 'member' %}
+                  <a target="_blank"
+                     href="https://wa.me/91{{ m.mobile|cut:' ' }}?text={{ 'नमस्कार '|urlencode }}{{ m.full_name|urlencode }}{{ ' जी,%0A%0A*मध्य भारत का आईना (MBKAAINA)* परिवार में आपका हार्दिक स्वागत है!%0A%0Aआपकी वार्षिक सदस्यता स्वीकार कर ली गई है।%0A🪪 *आपका सदस्यता क्रमांक:* '|urlencode }}{{ m.card_number|urlencode }}{{ '%0A%0A*अपने डिजिटल दस्तावेज़ यहाँ से डाउनलोड करें:*%0A• डिजिटल ID कार्ड: https://mbkaaina.com/team/card/'|urlencode }}{{ m.card_number|urlencode }}{{ '/%0A• सदस्य प्रमाण पत्र: https://mbkaaina.com/team/certificate/'|urlencode }}{{ m.card_number|urlencode }}{{ '/%0A%0Aताज़ा ख़बरों और अपडेट्स के लिए हमारा WhatsApp चैनल ज़रूर जॉइन करें:%0Ahttps://whatsapp.com/channel/0029VbDEjQ07j6fzM34qyI1C%0A%0Aधन्यवाद!%0A— संपादक, मध्य भारत का आईना'|urlencode }}"
+                     class="btn btn-sm btn-success fw-bold">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp भेजें
+                  </a>
+                {% else %}
+                  <a target="_blank"
+                     href="https://wa.me/91{{ m.mobile|cut:' ' }}?text={{ 'नमस्कार '|urlencode }}{{ m.full_name|urlencode }}{{ ' जी,%0A%0A*मध्य भारत का आईना (MBKAAINA)* परिवार में आपका हार्दिक स्वागत है!%0A%0Aआपका पत्रकार आवेदन स्वीकार कर लिया गया है।%0A🪪 *आपकी प्रेस ID नं.:* '|urlencode }}{{ m.card_number|urlencode }}{{ '%0A%0A*अपने डिजिटल दस्तावेज़ यहाँ से डाउनलोड करें:*%0A• प्रेस ID कार्ड: https://mbkaaina.com/team/card/'|urlencode }}{{ m.card_number|urlencode }}{{ '/%0A• ज्वाइनिंग लेटर: https://mbkaaina.com/team/joining-letter/'|urlencode }}{{ m.card_number|urlencode }}{{ '/%0A• PRO परिचय पत्र: https://mbkaaina.com/team/pro-letter/'|urlencode }}{{ m.card_number|urlencode }}{{ '/%0A%0Aताज़ा ख़बरों और अपडेट्स के लिए हमारा WhatsApp चैनल ज़रूर जॉइन करें:%0Ahttps://whatsapp.com/channel/0029VbDEjQ07j6fzM34qyI1C%0A%0Aधन्यवाद!%0A— संपादक, मध्य भारत का आईना'|urlencode }}"
+                     class="btn btn-sm btn-success fw-bold">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp भेजें
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+            {% endfor %}
+
             {% endfor %}
           </div>
         </div>

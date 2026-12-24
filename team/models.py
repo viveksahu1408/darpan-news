@@ -51,7 +51,7 @@ class TeamMember(models.Model):
 
     # ID Card & Official Letters Details
     designation = models.CharField(max_length=100, default='वार्षिक सदस्य')
-    card_number = models.CharField(max_length=30, unique=True, blank=True)
+    card_number = models.CharField(max_length=50, unique=True, null=True, blank=True)
     verify_token = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     joined_at = models.DateTimeField(auto_now_add=True)
     approved_date = models.DateField(null=True, blank=True)
