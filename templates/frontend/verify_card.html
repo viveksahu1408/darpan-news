@@ -18,7 +18,19 @@
         <p class="mb-1">पद: <strong>{{ member.designation }}</strong></p>
         <p class="mb-1">ID नं.: <strong>{{ member.card_number }}</strong></p>
         <p class="text-muted small">{{ member.village }}, {{ member.tehsil }}, {{ member.district }}</p>
-      {% else %}
+      <!-- होम पेज पर जाने का बटन -->
+<div class="d-grid gap-2 mt-4">
+  <a href="/" class="btn btn-danger fw-bold shadow-sm">
+    <i class="fa-solid fa-house"></i> मध्य भारत का आईना — होम पेज पर जाएं
+  </a>
+  {% if member.status == 'approved' %}
+    <a href="{% url 'view_id_card' member.card_number %}" class="btn btn-outline-dark btn-sm fw-bold">
+      <i class="fa-solid fa-id-card"></i> पूरा डिजिटल ID कार्ड देखें
+    </a>
+  {% endif %}
+</div>
+
+        {% else %}
         <div class="alert alert-danger fw-bold">✖ यह कार्ड सक्रिय नहीं है (Not Active)</div>
       {% endif %}
     </div>

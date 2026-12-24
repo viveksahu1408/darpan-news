@@ -118,4 +118,4 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-# PrinceMart#2025Mart#2025PrinceMart#2025
+# PrinceMart#2025MartPrince#2025PrinceMart#2025Prince

@@ -191,7 +191,7 @@
         </div>
         <div class="text-center">
           <div class="mc-qr-box">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=60x60&data={{ verify_url|urlencode }}" width="56" height="56" alt="QR">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=60x60&data={{ verify_url|urlencode }}" width="100" height="80" alt="QR">
           </div>
           <div style="font-size: 7.5px; font-weight: 700; color: #1e3a8a; margin-top: 2px;">सदस्यता सत्यापन<br>(Scan करें)</div>
           <img src="{% static 'images/signature.png' %}" class="sig-img mt-1" alt="Sign">
@@ -286,7 +286,7 @@
       <div class="mb-rules-strip">
         <span class="mb-rules-badge">महत्वपूर्ण निर्देश</span>
         <div class="text-dark fw-semibold">
-          • यह कार्ड केवल पंजीकृत सदस्य के लिए मान्य है। • सभी योजनाएं संस्था की नियमावली एवं पात्रता के अधीन हैं। • कार्ड खोने पर तुरंत हेल्पलाइन पर सूचना दें।
+          • यह कार्ड केवल पंजीकृत सदस्य के लिए मान्य है। • सभी योजनाएं संस्था की नियमावली एवं पात्रता के अधीन हैं। • कार्ड खोने पर तुरंत हेल्पलाइन पर सूचना दें। • नोट - ये सुविधाएं 1 अप्रैल 2027 से लागू होंगी
         </div>
       </div>
 
@@ -386,4 +386,20 @@
   </div>
   {% endif %}
 </div>
+<!-- QR स्कैन करने के बाद दिखने वाला Verification Bar & Home Button (Print में नहीं आएगा) -->
+<div class="container my-3 text-center d-print-none" style="max-width: 480px;">
+  <div class="alert alert-success py-2 px-3 mb-3 fw-bold shadow-sm">
+    <i class="fa-solid fa-circle-check text-success"></i>
+    सत्यापित पहचान पत्र (Verified by MBKAAINA)
+  </div>
+  <div class="d-grid gap-2">
+    <a href="/" class="btn btn-danger fw-bold shadow-sm">
+      <i class="fa-solid fa-house"></i> मध्य भारत का आईना — होम पेज पर जाएं
+    </a>
+    <button onclick="window.print()" class="btn btn-outline-dark btn-sm fw-bold">
+      <i class="fa-solid fa-print"></i> कार्ड प्रिंट / PDF सेव करें
+    </button>
+  </div>
+</div>
+
 {% endblock %}
