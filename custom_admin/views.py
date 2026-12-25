@@ -4,13 +4,19 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils import timezone
 from datetime import timedelta
-from news.models import Category, NewsArticle, VideoNews, EPaper, Advertisement, SiteVisit, SiteSettings
-from team.models import TeamMember
 from django.http import JsonResponse
-from news.models import NewsMediaImage
-from team.models import ReporterDesignation
 
-
+from news.models import (
+    Category,
+    NewsArticle,
+    VideoNews,
+    EPaper,
+    Advertisement,
+    SiteVisit,
+    SiteSettings,
+    NewsMediaImage,
+)
+from team.models import TeamMember, ReporterDesignation
 
 
 def admin_login(request):
@@ -60,6 +66,7 @@ def dashboard(request):
     ads = Advertisement.objects.all().order_by('-created_at')
     videos = VideoNews.objects.all().order_by('-created_at')[:10]
     epapers = EPaper.objects.all().order_by('-publish_date')[:5]
+    designations = ReporterDesignation.objects.all()
 
     return render(request, 'admin_panel/dashboard.html', {
         'stats': stats,
@@ -71,6 +78,7 @@ def dashboard(request):
         'ads': ads,
         'videos': videos,
         'epapers': epapers,
+        'designations': designations,
         'site_settings': SiteSettings.objects.first(),
     })
 
@@ -139,14 +147,30 @@ def delete_news(request, news_id):
 @login_required(login_url='/admin-panel/login/')
 def handle_reporter(request, member_id, action):
     member = get_object_or_404(TeamMember, id=member_id)
+
     if action == 'approve':
         member.status = 'approved'
-        member.save()  # Save karte hi auto ID Card Number (MBKAAINA-RPT-... / MBKAAINA-MEM-...) ban jayega
-        messages.success(request, f'{member.full_name} को Approve कर दिया गया! ID: {member.card_number}')
+        # अगर पहले से असली कार्ड नंबर नहीं है (या PEND- वाला टेम्परेरी है), तो नया यूनिक नंबर बनाएं
+        if not member.card_number or member.card_number.startswith('PEND-'):
+            prefix = "MBKAAINA-REP" if member.role == 'reporter' else "MBKAAINA-MEM"
+            num = TeamMember.objects.filter(role=member.role, status='approved').count() + 101
+            new_card = f"{prefix}-{num}"
+
+            # जब तक यूनिक नंबर न मिल जाए, तब तक +1 करते रहें
+            while TeamMember.objects.filter(card_number=new_card).exclude(id=member.id).exists():
+                num += 1
+                new_card = f"{prefix}-{num}"
+
+            member.card_number = new_card
+
+        member.save()
+        messages.success(request, f'{member.full_name} को Approve कर दिया गया! कार्ड नं.: {member.card_number}')
+
     elif action == 'reject':
         member.status = 'rejected'
         member.save()
-        messages.warning(request, f'{member.full_name} का आवेदन अस्वीकृत किया गया।')
+        messages.warning(request, f'{member.full_name} का आवेदन Reject कर दिया गया।')
+
     return redirect('custom_dashboard')
 
 
@@ -215,6 +239,7 @@ def save_seo_adsense(request):
         messages.success(request, 'SEO और Google AdSense सेटिंग्स सेव हो गई हैं!')
     return redirect('custom_dashboard')
 
+
 @login_required(login_url='/admin-panel/login/')
 def upload_inline_image(request):
     if request.method == 'POST' and request.FILES.get('image'):
@@ -230,8 +255,8 @@ def toggle_pin_news(request, news_id):
     article.save()
     status_msg = "पिन कर दी गई है (सबसे ऊपर दिखेगी)!" if article.is_pinned else "अनपिन कर दी गई है।"
     messages.success(request, f'खबर "{article.title}" {status_msg}')
-    
     return redirect('custom_dashboard')
+
 
 @login_required(login_url='/admin-panel/login/')
 def add_designation(request):
@@ -241,10 +266,11 @@ def add_designation(request):
         if name_hi and name_en:
             ReporterDesignation.objects.create(name_hi=name_hi, name_en=name_en)
             messages.success(request, f'नया पदनाम "{name_hi} ({name_en})" जोड़ दिया गया!')
-    return redirect('admin_dashboard')
+    return redirect('custom_dashboard')
+
 
 @login_required(login_url='/admin-panel/login/')
 def delete_designation(request, des_id):
     get_object_or_404(ReporterDesignation, id=des_id).delete()
     messages.success(request, 'पदनाम हटा दिया गया!')
-    return redirect('admin_dashboard')
+    return redirect('custom_dashboard')

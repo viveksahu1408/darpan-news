@@ -63,36 +63,35 @@
           </div>
         </div>
 
-        <!-- ₹120 PhonePe QR Payment Box -->
+        <!-- ₹120 PhonePe QR & Direct UPI Payment Box -->
         <div class="mt-4 p-3 border border-2 border-primary rounded bg-light">
-          <h6 class="fw-bold text-primary text-center mb-3">💳 वार्षिक सदस्यता शुल्क: ₹120/- (QR Scan से भुगतान करें)</h6>
+          <h6 class="fw-bold text-primary text-center mb-3">💳 वार्षिक सदस्यता शुल्क: ₹120/- (QR Scan या UPI App से भुगतान करें)</h6>
           <div class="row align-items-center g-3">
             <div class="col-md-5 text-center">
               <img src="{% static 'images/payment_qr.png' %}" alt="PhonePe QR" class="img-fluid rounded border shadow-sm" style="max-height: 220px;">
               <div class="small fw-bold mt-1 text-dark">Dinesh Kumar Pandey</div>
-            <!-- Direct UPI / PhonePe Open Button (Mobile Users ke liye) -->
-<div class="mt-3 text-center">
-  <a href="upi://pay?pa=7697441079@ybl&pn=Madhya%20Bharat%20Ka%20Aina&am=120&cu=INR&tn=Membership%20Fee"
-     class="btn btn-primary fw-bold w-100 mb-2" style="background-color: #5f259f; border-color: #5f259f;">
-    <i class="fa-solid fa-mobile-screen-button"></i> PhonePe / UPI App se seedha ₹120 Pay karein
-  </a>
-  <small class="text-muted d-block">
-    (Mobile par button dabate hi PhonePe / GPay / Paytm khul jayega. PC par hain to upar wala QR scan karein.)
-  </small>
-</div>
 
-            
+              <!-- Direct UPI / PhonePe Open Button (Mobile Users ke liye) -->
+              <div class="mt-3 text-center">
+                <a href="upi://pay?pa=7697441079@ybl&pn=Madhya%20Bharat%20Ka%20Aina&am=120&cu=INR&tn=Membership%20Fee"
+                   class="btn btn-primary fw-bold w-100 mb-2" style="background-color: #5f259f; border-color: #5f259f;">
+                  <i class="fa-solid fa-mobile-screen-button"></i> PhonePe / UPI App से सीधा ₹120 Pay करें
+                </a>
+                <small class="text-muted d-block">
+                  (मोबाइल पर बटन दबाते ही PhonePe / GPay / Paytm खुल जाएगा। PC पर हैं तो ऊपर वाला QR स्कैन करें।)
+                </small>
+              </div>
             </div>
-            
-
 
             <div class="col-md-7">
               <p class="small text-dark mb-3">
-                <strong>स्टेप 1:</strong> QR कोड को PhonePe / Google Pay / Paytm से स्कैन करके <strong>₹120</strong> का भुगतान करें।<br><br>
-                <strong>स्टेप 2:</strong> भुगतान सफल होने के बाद उसका <strong>स्क्रीनशॉट</strong> नीचे अपलोड करें। सत्यापन के बाद आपका ID कार्ड व प्रमाण पत्र तैयार हो जाएगा।
+                <strong>स्टेप 1:</strong> ऊपर दिए गए बटन से या QR कोड स्कैन करके PhonePe / Google Pay / Paytm से <strong>₹120</strong> का भुगतान करें।<br><br>
+                <strong>स्टेप 2:</strong> भुगतान सफल होने के बाद सीधे नीचे <strong>आवेदन जमा करें</strong> बटन दबाएं।
               </p>
-              <label class="form-label fw-bold text-danger">पेमेंट का स्क्रीनशॉट अपलोड करें *</label>
-              <input type="file" name="payment_screenshot" accept="image/*" class="form-control" required>
+              <div class="alert alert-info py-2 px-3 small mb-0 border-info">
+                <i class="fa-solid fa-circle-info"></i>
+                <strong>आसान प्रक्रिया:</strong> हमारी टीम आपके पेमेंट की पुष्टि करके आपका डिजिटल ID कार्ड और प्रमाण पत्र तुरंत Approve कर देगी।
+              </div>
             </div>
           </div>
         </div>

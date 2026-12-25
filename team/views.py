@@ -3,6 +3,8 @@ from django.contrib import messages
 from django.db.models import Q
 from .models import TeamMember
 from .models import TeamMember, ReporterDesignation
+import uuid
+
 
 def join_choice(request):
     """सदस्य (₹120) और पत्रकार के लिए अलग-अलग विकल्प दिखाने वाला पेज"""
@@ -24,20 +26,24 @@ def join_member(request):
         photo = request.FILES.get('photo')
         payment_screenshot = request.FILES.get('payment_screenshot')
 
-        if not (full_name and mobile and village and tehsil and photo and payment_screenshot):
-            messages.error(request, 'कृपया सभी ज़रूरी जानकारी, अपनी फोटो और ₹120 पेमेंट का स्क्रीनशॉट अवश्य अपलोड करें!')
+        # payment_screenshot ko compulsory check se hata diya gaya hai
+        if not (full_name and mobile and village and tehsil and photo):
+            messages.error(request, 'कृपया सभी ज़रूरी जानकारी और अपनी फोटो अवश्य अपलोड करें!')
             return redirect('join_member')
+
+        temp_id = f"PEND-{uuid.uuid4().hex[:8].upper()}"
 
         TeamMember.objects.create(
             role='member',
             status='pending',
+            card_number=temp_id,
             full_name=full_name,
             father_name=father_name,
             mobile=mobile,
             blood_group=blood_group,
             photo=photo,
             payment_amount=120,
-            payment_screenshot=payment_screenshot,
+            payment_screenshot=payment_screenshot,  # Optional (agar nahi diya to None save hoga)
             village=village,
             tehsil=tehsil,
             district=district,
@@ -47,12 +53,11 @@ def join_member(request):
         )
         messages.success(
             request,
-            f'धन्यवाद {full_name}! आपका ₹120 वार्षिक सदस्यता आवेदन प्राप्त हो गया है। एडमिन अप्रूवल के बाद आपका डिजिटल ID कार्ड और प्रमाण पत्र सक्रिय हो जाएगा।'
+            f'धन्यवाद {full_name}! आपका ₹120 वार्षिक सदस्यता आवेदन प्राप्त हो गया है। पेमेंट की पुष्टि होने के बाद एडमिन अप्रूवल मिलते ही आपका डिजिटल ID कार्ड और प्रमाण पत्र सक्रिय हो जाएगा।'
         )
         return redirect('join_member')
 
     return render(request, 'frontend/join_member.html')
-
 
 def join_reporter(request):
     """केवल पत्रकार / संवाददाता आवेदन फॉर्म"""
