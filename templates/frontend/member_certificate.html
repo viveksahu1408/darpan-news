@@ -4,17 +4,37 @@
 
 {% block extra_css %}
 <style>
+  /* A4 Landscape Print Setup */
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  .cert-scroll-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+  }
+
   .cert-page {
-    max-width: 920px;
+    width: 960px;
+    min-width: 960px;
+    height: 678px; /* Exact A4 Landscape ratio (297:210) */
     margin: 0 auto;
-    padding: 36px 40px;
-    border-radius: 14px;
+    padding: 28px 32px;
+    border-radius: 12px;
     position: relative;
     overflow: hidden;
     background: radial-gradient(circle at top right, #fef3c7 0%, #fffdf7 38%, #ffffff 70%, #fef9e7 100%);
     border: 8px double #b45309;
     box-shadow: 0 12px 35px rgba(127, 29, 29, 0.16);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
   }
+
   .cert-page::before,
   .cert-page::after {
     content: "";
@@ -35,29 +55,43 @@
     right: -70px;
     transform: rotate(45deg);
   }
+
   .cert-inner {
     position: relative;
     z-index: 1;
     border: 2px solid #d97706;
     border-radius: 10px;
-    padding: 24px 28px;
-    background: rgba(255, 253, 247, 0.88);
+    padding: 22px 28px;
+    height: 100%;
+    background: rgba(255, 253, 247, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
+
+  .cert-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
   .cert-ribbon {
     background: linear-gradient(90deg, #7f1d1d, #b91c1c, #7f1d1d);
     color: #fff;
     font-weight: 800;
-    padding: 9px 40px;
+    padding: 8px 42px;
     border-radius: 30px;
     display: inline-block;
-    font-size: 23px;
+    font-size: 22px;
     border: 2px solid #f59e0b;
     box-shadow: 0 4px 12px rgba(127, 29, 29, 0.25);
-    margin: 10px 0;
+    margin: 6px 0;
   }
+
   .cert-medal {
-    width: 96px;
-    height: 96px;
+    width: 90px;
+    height: 90px;
     border-radius: 50%;
     background: radial-gradient(circle, #fde047 0%, #f59e0b 65%, #b45309 100%);
     border: 3px solid #7f1d1d;
@@ -69,29 +103,43 @@
     font-weight: 900;
     line-height: 1.1;
     box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    flex-shrink: 0;
   }
+
   .cert-name-box {
     border: 2px solid #d97706;
     background: linear-gradient(90deg, #fffbeb, #ffffff, #fffbeb);
     border-radius: 30px;
     display: inline-block;
     min-width: 360px;
-    padding: 8px 28px;
-    font-size: 27px;
+    padding: 6px 28px;
+    font-size: 26px;
     font-weight: 800;
     color: #7f1d1d;
     box-shadow: inset 0 1px 4px rgba(180, 83, 9, 0.15);
   }
+
   .cert-thanks-bar {
     background: linear-gradient(90deg, #7f1d1d, #b91c1c, #7f1d1d);
     color: #fde047;
     font-weight: 800;
-    padding: 10px 30px;
+    padding: 9px 28px;
     border-radius: 30px;
     border: 1.5px solid #f59e0b;
     display: inline-block;
     box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    font-size: 16px;
   }
+
+  .cert-footer-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-top: 1.5px solid #f59e0b;
+    padding-top: 14px;
+    margin-top: 10px;
+  }
+
   .cert-seal {
     color: #1e40af;
     text-align: center;
@@ -102,95 +150,171 @@
     display: inline-block;
     background: rgba(30,64,175,0.04);
   }
-  .sig-img { max-height: 55px; mix-blend-mode: multiply; }
+
+  .sig-img { max-height: 50px; mix-blend-mode: multiply; }
+
+  /* ==================== मोबाइल पर पूरा A4 बिना कटे साफ दिखेगा ==================== */
+  @media (max-width: 991px) {
+    .cert-scroll-wrap {
+      height: calc(678px * 0.72 + 12px);
+    }
+    .cert-page {
+      transform: scale(0.72);
+      transform-origin: top center;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .cert-scroll-wrap {
+      height: calc(678px * 0.50 + 12px);
+    }
+    .cert-page {
+      transform: scale(0.50);
+      transform-origin: top center;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .cert-scroll-wrap {
+      height: calc(678px * 0.39 + 12px);
+    }
+    .cert-page {
+      transform: scale(0.39);
+      transform-origin: top center;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .cert-scroll-wrap {
+      height: calc(678px * 0.36 + 12px);
+    }
+    .cert-page {
+      transform: scale(0.36);
+      transform-origin: top center;
+    }
+  }
+
+  /* ==================== प्रिंट / PDF में Exact A4 Landscape ==================== */
   @media print {
-    nav, footer, .top-utility-bar, .official-header, .no-print { display: none !important; }
-    body { background: #fff; }
-    .cert-page { box-shadow: none; max-width: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    nav, footer, .top-utility-bar, .official-header, .no-print, .d-print-none {
+      display: none !important;
+    }
+    html, body {
+      background: #fff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 297mm !important;
+      height: 210mm !important;
+    }
+    .container {
+      max-width: 100% !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .cert-scroll-wrap {
+      height: auto !important;
+      overflow: visible !important;
+      display: block !important;
+    }
+    .cert-page {
+      transform: none !important;
+      width: 297mm !important;
+      min-width: 297mm !important;
+      height: 210mm !important;
+      margin: 0 !important;
+      padding: 8mm !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
   }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="container my-4">
-  <div class="text-center mb-3 no-print">
+  <div class="text-center mb-3 no-print d-flex flex-wrap justify-content-center gap-2">
     <button onclick="window.print()" class="btn btn-danger fw-bold px-4">
-      <i class="fa-solid fa-print"></i> प्रमाण पत्र प्रिंट / PDF डाउनलोड करें
+      <i class="fa-solid fa-print"></i> प्रमाण पत्र प्रिंट / PDF डाउनलोड करें (A4)
     </button>
-    <a href="{% url 'view_id_card' member.card_number %}" class="btn btn-outline-dark fw-bold ms-2">
+    <a href="{% url 'view_id_card' member.card_number %}" class="btn btn-outline-dark fw-bold">
       ID कार्ड देखें
     </a>
   </div>
 
-  <div class="cert-page text-center">
-    <div class="cert-inner">
-      <div class="row align-items-center">
-        <div class="col-md-2 d-none d-md-flex justify-content-start">
+  <div class="cert-scroll-wrap">
+    <div class="cert-page text-center">
+      <div class="cert-inner">
+        <!-- Header Row -->
+        <div class="cert-header-row">
           <div class="cert-medal">
             <span style="font-size: 11px;">वार्षिक</span>
             <span style="font-size: 12px;">सदस्यता</span>
             <span style="font-size: 11px;">योजना</span>
           </div>
-        </div>
 
-        <div class="col-md-8">
-          <div class="small fw-bold text-dark">जनहित • जनसमस्या • जनस्वर | RNI/PRGI: MPHIN/26/3647</div>
-          <div class="d-flex justify-content-center align-items-center gap-3 mt-2">
-            <img src="{% static 'images/logo.png' %}" width="66" height="66" class="rounded-circle border border-2 border-danger bg-white">
-            <div class="text-start">
-              <h1 class="fw-bold text-danger mb-0" style="font-size: 38px;">मध्य भारत का आईना</h1>
-              <span class="badge bg-primary px-3">साप्ताहिक समाचार पत्र एवं डिजिटल न्यूज़ पोर्टल</span>
+          <div>
+            <div class="small fw-bold text-dark">जनहित • जनसमस्या • जनस्वर | RNI/PRGI: MPHIN/26/3647</div>
+            <div class="d-flex justify-content-center align-items-center gap-3 mt-2">
+              <img src="{% static 'images/logo.png' %}" width="66" height="66" class="rounded-circle border border-2 border-danger bg-white">
+              <div class="text-start">
+                <h1 class="fw-bold text-danger mb-0" style="font-size: 38px; line-height: 1.1;">मध्य भारत का आईना</h1>
+                <span class="badge bg-primary px-3 mt-1">साप्ताहिक समाचार पत्र एवं डिजिटल न्यूज़ पोर्टल</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="col-md-2 d-none d-md-flex justify-content-end">
           <div class="cert-medal">
             <span style="font-size: 19px;">₹120</span>
             <span style="font-size: 10px;">वार्षिक</span>
             <span style="font-size: 10px;">सदस्यता</span>
           </div>
         </div>
-      </div>
 
-      <div class="mt-2"><span class="cert-ribbon">सदस्य प्रमाण पत्र</span></div>
-
-      <p class="fs-5 text-dark fw-semibold mb-2">यह प्रमाणित किया जाता है कि</p>
-      <div class="my-2">
-        <span class="cert-name-box">{{ member.full_name }}</span>
-      </div>
-      <div class="small text-muted mb-3">
-        ({{ member.village }}, {{ member.tehsil }}, जिला: {{ member.district }}, {{ member.state }} • कार्ड नं.: <strong>{{ member.card_number }}</strong>)
-      </div>
-
-      <p class="fs-5 lh-lg text-dark mx-auto" style="max-width: 720px;">
-        <strong>मध्य भारत का आईना</strong> के वार्षिक सदस्य (अवधि: 1 वर्ष) के रूप में हमारे मीडिया परिवार से जुड़े हैं। आपने स्वतंत्र, निष्पक्ष और जनहितकारी पत्रकारिता को सहयोग प्रदान कर समाज की सकारात्मक आवाज़ को मजबूत करने में महत्वपूर्ण योगदान दिया है।
-      </p>
-
-      <div class="cert-thanks-bar my-3">
-        हम आपके सहयोग, विश्वास और समर्थन के लिए हार्दिक आभार व्यक्त करते हैं।
-      </div>
-
-      <div class="row align-items-end mt-4 pt-3 border-top border-warning">
-        <div class="col-md-5 text-start">
-          <div class="small fw-bold text-dark bg-white px-3 py-1 rounded border border-warning d-inline-block">
-            सदस्यता अवधि: <u>{{ member.approved_date|date:"d/m/Y" }}</u> से <u>{{ member.valid_until|date:"d/m/Y" }}</u> तक
+        <!-- Middle Content -->
+        <div>
+          <div><span class="cert-ribbon">सदस्य प्रमाण पत्र</span></div>
+          <p class="fs-5 text-dark fw-semibold mb-1 mt-2">यह प्रमाणित किया जाता है कि</p>
+          <div class="my-2">
+            <span class="cert-name-box">{{ member.full_name }}</span>
           </div>
-          <div class="small text-muted mt-1">वेबसाइट: www.mbkaaina.com • संपर्क: 7999395072</div>
-        </div>
+          <div class="small text-muted mb-3">
+            ({{ member.village }}, {{ member.tehsil }}, जिला: {{ member.district }}, {{ member.state }} • कार्ड नं.: <strong>{{ member.card_number }}</strong>)
+          </div>
 
-        <div class="col-md-3 text-center">
-          <div class="cert-seal">
-            <div class="fw-bold" style="font-size: 14px;">संपादक</div>
-            <div class="fw-bold" style="font-size: 13px;">मध्य भारत का आईना</div>
-            <div style="font-size: 11px;">साप्ताहिक समाचार पत्र</div>
+          <p class="fs-5 lh-base text-dark mx-auto mb-3" style="max-width: 780px;">
+            <strong>मध्य भारत का आईना</strong> के वार्षिक सदस्य (अवधि: 1 वर्ष) के रूप में हमारे मीडिया परिवार से जुड़े हैं। आपने स्वतंत्र, निष्पक्ष और जनहितकारी पत्रकारिता को सहयोग प्रदान कर समाज की सकारात्मक आवाज़ को मजबूत करने में महत्वपूर्ण योगदान दिया है।
+          </p>
+
+          <div class="cert-thanks-bar">
+            हम आपके सहयोग, विश्वास और समर्थन के लिए हार्दिक आभार व्यक्त करते हैं।
           </div>
         </div>
 
-        <div class="col-md-4 text-end">
-          <img src="{% static 'images/signature.png' %}" alt="Signature" class="sig-img mb-1">
-          <div class="fw-bold text-danger">दिनेश कुमार पांडेय</div>
-          <div class="small fw-bold text-dark">संपादक — मध्य भारत का आईना</div>
+        <!-- Footer Row -->
+        <div class="cert-footer-row">
+          <div class="text-start" style="width: 38%;">
+            <div class="small fw-bold text-dark bg-white px-3 py-1 rounded border border-warning d-inline-block">
+              सदस्यता अवधि: <u>{{ member.approved_date|date:"d/m/Y" }}</u> से <u>{{ member.valid_until|date:"d/m/Y" }}</u> तक
+            </div>
+            <div class="small text-muted mt-1">वेबसाइट: www.mbkaaina.com • संपर्क: 7999395072</div>
+          </div>
+
+          <div class="text-center" style="width: 24%;">
+            <div class="cert-seal">
+              <div class="fw-bold" style="font-size: 14px;">संपादक</div>
+              <div class="fw-bold" style="font-size: 13px;">मध्य भारत का आईना</div>
+              <div style="font-size: 11px;">साप्ताहिक समाचार पत्र</div>
+            </div>
+          </div>
+
+          <div class="text-end" style="width: 38%;">
+            <img src="{% static 'images/signature.png' %}" alt="Signature" class="sig-img mb-1">
+            <div class="fw-bold text-danger">दिनेश कुमार पांडेय</div>
+            <div class="small fw-bold text-dark">संपादक — मध्य भारत का आईना</div>
+          </div>
         </div>
       </div>
     </div>
