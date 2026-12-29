@@ -69,13 +69,18 @@
         <h2 class="fw-bold text-dark mb-3">{{ article.title }}</h2>
         <p class="text-muted small mb-3"><i class="fa-regular fa-clock"></i> प्रकाशित: {{ article.created_at|date:"d F Y, h:i A" }}</p>
 
-        <!-- Clean Short Link Share Buttons -->
+        <!-- Share Buttons: Clean Short Link + Direct Photo Share -->
         <div class="d-flex flex-wrap gap-2 mb-3">
           <a target="_blank"
              href="https://api.whatsapp.com/send?text={{ article.title|urlencode }}%0A{{ request.scheme }}://{{ request.get_host }}/n/{{ article.id }}/"
              class="btn btn-sm whatsapp-btn">
-            <i class="fa-brands fa-whatsapp"></i> WhatsApp पर भेजें
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp लिंक भेजें
           </a>
+          <button type="button"
+                  onclick="shareWithImage('{{ article.title|escapejs }}', '{{ request.scheme }}://{{ request.get_host }}/n/{{ article.id }}/', '{{ request.scheme }}://{{ request.get_host }}{{ article.image.url }}')"
+                  class="btn btn-sm btn-success fw-bold">
+            <i class="fa-solid fa-image"></i> फोटो + खबर शेयर करें
+          </button>
           <button type="button"
                   onclick="shareNews('{{ article.title|escapejs }}', '{{ request.scheme }}://{{ request.get_host }}/n/{{ article.id }}/')"
                   class="btn btn-sm btn-primary">
@@ -144,4 +149,31 @@
     </div>
   </div>
 </div>
+
+<script>
+async function shareWithImage(title, url, imageUrl) {
+  const shareText = `${title}\n\nपूरी खबर पढ़ें:\n${url}`;
+  if (navigator.share) {
+    try {
+      const response = await fetch(imageUrl);
+      const blob = await response.blob();
+      const file = new File([blob], 'mbkaaina-news.jpg', { type: blob.type || 'image/jpeg' });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: title,
+          text: shareText,
+          files: [file]
+        });
+        return;
+      }
+    } catch (e) {
+      // Fallback: सिर्फ टेक्स्ट + लिंक शेयर होगा
+    }
+    await navigator.share({ title: title, text: shareText });
+  } else {
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
+  }
+}
+</script>
 {% endblock %}
