@@ -2,11 +2,18 @@
 {% load news_extras %}
 
 {% block title %}{{ article.title }} | मध्य भारत का आईना{% endblock %}
-{% block meta_desc %}{{ article.summary|default:article.content|truncatechars:155 }}{% endblock %}
+{% block meta_desc %}{{ article.summary|default:article.content|striptags|truncatechars:155 }}{% endblock %}
 {% block og_type %}article{% endblock %}
 {% block og_title %}{{ article.title }}{% endblock %}
-{% block og_desc %}{{ article.summary|default:article.content|truncatechars:155 }}{% endblock %}
-{% block og_image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ article.image.url }}">{% endblock %}
+{% block og_desc %}{{ article.summary|default:article.content|striptags|truncatechars:155 }}{% endblock %}
+{% block og_image %}
+{% if article.image %}
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ article.image.url }}">
+<meta property="og:image:secure_url" content="{{ request.scheme }}://{{ request.get_host }}{{ article.image.url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{% endif %}
+{% endblock %}
 
 {% block extra_css %}
 <!-- Google News & AI Structured Data (JSON-LD) -->
@@ -16,7 +23,7 @@
   "@type": "NewsArticle",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "{{ request.build_absolute_uri }}"
+    "@id": "{{ request.scheme }}://{{ request.get_host }}/n/{{ article.id }}/"
   },
   "headline": "{{ article.title|escapejs }}",
   "image": ["{{ request.scheme }}://{{ request.get_host }}{{ article.image.url }}"],
@@ -28,9 +35,9 @@
   },
   "publisher": {
     "@type": "Organization",
-    "name": "मध्य भारत का आईना (Darpan 24 News)"
+    "name": "मध्य भारत का आईना"
   },
-  "description": "{{ article.summary|default:article.content|truncatechars:160|escapejs }}"
+  "description": "{{ article.summary|default:article.content|striptags|truncatechars:160|escapejs }}"
 }
 </script>
 {% endblock %}
@@ -45,26 +52,33 @@
           <span class="text-muted small"><i class="fa-solid fa-location-dot"></i> {{ article.location }}</span>
           <span class="text-muted small">• रिपोर्ट: <strong>{{ article.reporter_name }}</strong></span>
           <span class="text-muted small">• <i class="fa-regular fa-eye"></i> {{ article.views_count }} बार पढ़ा गया</span>
-        
-      </div>
+        </div>
+
         <div class="p-2 mb-3 rounded bg-light border-start border-4 border-success small d-flex flex-wrap justify-content-between gap-2">
-  <span><i class="fa-solid fa-circle-check text-success"></i> <strong>तथ्य-जांच:</strong> सत्यापित समाचार</span>
-  <span><strong>मूल स्रोत:</strong> {{ article.news_source|default:"ब्यूरो रिपोर्ट" }}</span>
-  <span><strong>दिनांक:</strong> {{ article.created_at|date:"d M Y" }}</span>
-</div>
-{% if article.correction_note %}
-<div class="alert alert-warning small py-2">
-  <strong>संपादकीय सुधार / स्पष्टीकरण:</strong> {{ article.correction_note }}
-</div>
-{% endif %}
+          <span><i class="fa-solid fa-circle-check text-success"></i> <strong>तथ्य-जांच:</strong> सत्यापित समाचार</span>
+          <span><strong>मूल स्रोत:</strong> {{ article.news_source|default:"ब्यूरो रिपोर्ट" }}</span>
+          <span><strong>दिनांक:</strong> {{ article.created_at|date:"d M Y" }}</span>
+        </div>
+
+        {% if article.correction_note %}
+        <div class="alert alert-warning small py-2">
+          <strong>संपादकीय सुधार / स्पष्टीकरण:</strong> {{ article.correction_note }}
+        </div>
+        {% endif %}
+
         <h2 class="fw-bold text-dark mb-3">{{ article.title }}</h2>
         <p class="text-muted small mb-3"><i class="fa-regular fa-clock"></i> प्रकाशित: {{ article.created_at|date:"d F Y, h:i A" }}</p>
 
-        <div class="d-flex gap-2 mb-3">
-          <a target="_blank" href="https://api.whatsapp.com/send?text={{ article.title|urlencode }}%0A{{ request.build_absolute_uri|urlencode }}" class="btn btn-sm whatsapp-btn">
+        <!-- Clean Short Link Share Buttons -->
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <a target="_blank"
+             href="https://api.whatsapp.com/send?text={{ article.title|urlencode }}%0A{{ request.scheme }}://{{ request.get_host }}/n/{{ article.id }}/"
+             class="btn btn-sm whatsapp-btn">
             <i class="fa-brands fa-whatsapp"></i> WhatsApp पर भेजें
           </a>
-          <button onclick="shareNews('{{ article.title|escapejs }}', window.location.href)" class="btn btn-sm btn-primary">
+          <button type="button"
+                  onclick="shareNews('{{ article.title|escapejs }}', '{{ request.scheme }}://{{ request.get_host }}/n/{{ article.id }}/')"
+                  class="btn btn-sm btn-primary">
             <i class="fa-solid fa-share-nodes"></i> सभी ऐप्स पर शेयर करें
           </button>
         </div>
@@ -76,7 +90,6 @@
         {% endif %}
 
         <div class="fs-5 lh-lg text-dark">{{ article.content|render_rich_news }}</div>
-
 
         {% if in_article_ads %}
         <div class="my-4 p-2 border rounded bg-light text-center">
