@@ -142,6 +142,7 @@ def epaper_archive(request):
         'filter_date': filter_date,
     })
 
+
 def news_detail_by_id(request, pk):
     article = get_object_or_404(NewsArticle, pk=pk)
-    return redirect('news_detail', slug=article.slug)
+    return news_detail(request, slug=article.slug)
